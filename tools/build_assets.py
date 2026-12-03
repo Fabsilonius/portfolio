@@ -1,0 +1,155 @@
+"""Erzeugt die Vorschaubilder der Website aus den Quelldateien in Google Drive.
+
+Aufruf:
+    PORTFOLIO_SRC="/Pfad/zu/Meine Ablage" python3 tools/build_assets.py
+
+Schreibt nach assets/p/<projekt>/ und assets/manifest.js.
+Von PDFs werden nur ausgewählte Seiten in geringer Auflösung gerendert
+(Seitenvorschau, kein Volltext). Persönliche Angaben auf den Titelseiten der
+Abschlussarbeiten werden geschwärzt. Fotos verlieren ihre EXIF-/GPS-Daten.
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import fitz  # PyMuPDF
+from PIL import Image, ImageOps, ImageStat
+
+SRC = os.environ.get("PORTFOLIO_SRC")
+if not SRC:
+    sys.exit("PORTFOLIO_SRC nicht gesetzt (Pfad zu 'Meine Ablage').")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "assets", "p")
+P = os.path.join(SRC, "Portfolio")
+
+BIG = 1200   # lange Kante der Vorschau
+THUMB = 520  # lange Kante der Card auf dem Canvas
+
+# Schwärzungen auf Titelseiten (Adresse, Mail, Matrikelnummer)
+REDACT = {
+    "ba": ["Kleiner Schippsee 7", "21073 Hamburg", "fabian.schlag@hcu-hamburg.de", "6057032"],
+    "ma": ["390419"],
+}
+
+manifest = {}
+
+
+def save(img, pid, name):
+    d = os.path.join(OUT, pid)
+    os.makedirs(d, exist_ok=True)
+    img = img.convert("RGB")
+    big = img.copy()
+    big.thumbnail((BIG, BIG), Image.LANCZOS)
+    big.save(os.path.join(d, name + ".jpg"), "JPEG", quality=74, optimize=True, progressive=True)
+    th = img.copy()
+    th.thumbnail((THUMB, THUMB), Image.LANCZOS)
+    th.save(os.path.join(d, name + "_t.jpg"), "JPEG", quality=70, optimize=True, progressive=True)
+    manifest.setdefault(pid, []).append({"src": f"assets/p/{pid}/{name}.jpg",
+                                         "thumb": f"assets/p/{pid}/{name}_t.jpg",
+                                         "w": big.width, "h": big.height})
+
+
+def blank(img):
+    s = ImageStat.Stat(img.convert("L").resize((64, 64)))
+    return s.mean[0] > 246 and s.stddev[0] < 12
+
+
+def render(page, long_edge=BIG * 1.6, redact=None):
+    if redact:
+        for term in redact:
+            for r in page.search_for(term):
+                page.add_redact_annot(r, fill=(1, 1, 1))
+        page.apply_redactions()
+    z = long_edge / max(page.rect.width, page.rect.height)
+    pix = page.get_pixmap(matrix=fitz.Matrix(z, z), alpha=False)
+    return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+
+
+def pdf_pages(pid, path, pages=None, n=8, prefix="s", redact_first=None):
+    doc = fitz.open(path)
+    if pages is None:
+        step = max(1, doc.page_count // n)
+        pages = list(range(0, doc.page_count, step))
+    k = 0
+    for i in pages:
+        if i >= doc.page_count:
+            continue
+        img = render(doc[i], redact=redact_first if i == 0 else None)
+        if i != 0 and blank(img):
+            continue
+        save(img, pid, f"{prefix}{k:02d}")
+        k += 1
+        if k >= n:
+            break
+
+
+def photo(pid, path, name):
+    with tempfile.TemporaryDirectory() as t:
+        src = path
+        if path.lower().endswith(".heic"):
+            src = os.path.join(t, "x.jpg")
+            subprocess.run(["sips", "-s", "format", "jpeg", path, "--out", src],
+                           check=True, capture_output=True)
+        img = ImageOps.exif_transpose(Image.open(src))
+        save(img, pid, name)  # neu kodiert, ohne EXIF/GPS
+
+
+if os.path.isdir(OUT):
+    shutil.rmtree(OUT)
+
+# Entwerfen
+pdf_pages("pro1", f"{P}/Pro 1/Kopie von Plan_Pro1_Stegreif_Abgabe.pdf", pages=[0], n=1, prefix="plan")
+pdf_pages("pro1", f"{P}/Pro 1/Kopie von Druck_Abschlussbericht_pro1.pdf", n=8)
+pdf_pages("pro3", f"{P}/Pro 3/Kopie von Broschüre_final.pdf", n=9)
+
+# Räume lesen
+dichte = f"{P}/Dichte: Space-Syntax Analyse"
+pdf_pages("ciudad", f"{dichte}/Kopie von 08_Broschüre_Denecke_Schlag.pdf", n=4)
+for i, f in enumerate(["08_02_A2", "08_03_A1", "08_04_A1", "08_05_A2"]):
+    pdf_pages("ciudad", f"{dichte}/Kopie von {f}_zuschnitt.pdf", pages=[0], n=1, prefix=f"plakat{i}")
+
+# Forschen (nur Titelseite + zwei Seiten für den Stapel)
+pdf_pages("ba", f"{P}/Bachelor Arbeit/Kopie von Bachelorarbeit.pdf", pages=[0, 3, 8], n=3,
+          redact_first=REDACT["ba"])
+pdf_pages("ma", f"{P}/Masterthesis/Kopie von Schlag_Fabian_390419_Masterthesis_SPM.pdf",
+          pages=[0, 2, 60], n=3, redact_first=REDACT["ma"])
+
+# Karten bauen
+atlas = os.path.expanduser("~/portfolio-gruendach-atlas/docs/img/atlas.png")
+if os.path.exists(atlas):
+    save(Image.open(atlas), "wga", "atlas")
+
+# Anders sehen
+pdf_pages("antistyle", f"{P}/Subkulturen/Collage_Fabian_Schlag_SPM_Subkulturen_komprimiert.pdf",
+          pages=[0], n=1, prefix="plakat")
+sub = os.path.join(SRC, "Uni Projekt Subkulturen ")
+if os.path.isdir(sub):
+    jpgs = sorted(f for f in os.listdir(sub) if f.lower().endswith(".jpg"))
+    for k, f in enumerate(jpgs[:: max(1, len(jpgs) // 6)][:6]):
+        photo("antistyle", os.path.join(sub, f), f"foto{k:02d}")
+pdf_pages("anima", f"{P}/Anima Urbis/Kopie von InterSpecies_InterSpacespdf.pdf",
+          pages=[0, 2, 4, 6, 8, 12], n=6)
+
+# Über mich
+seen = set()
+k = 0
+for f in sorted(os.listdir(f"{P}/Photos")):
+    fp = f"{P}/Photos/{f}"
+    h = hashlib.md5(open(fp, "rb").read()).hexdigest()
+    if h in seen:
+        continue
+    seen.add(h)
+    photo("about", fp, f"foto{k:02d}")
+    k += 1
+
+with open(os.path.join(ROOT, "assets", "manifest.js"), "w") as fh:
+    fh.write("// automatisch erzeugt von tools/build_assets.py\nwindow.ASSETS = ")
+    json.dump(manifest, fh, indent=1)
+    fh.write(";\n")
+
+for pid, items in manifest.items():
+    print(f"{pid:10s} {len(items)} Bilder")

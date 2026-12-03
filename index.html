@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fabian Schlag – Portfolio</title>
+  <meta name="description" content="Portfolio Fabian Schlag – Stadtplanung, Kultur der Metropole, GeoAI.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ebene 1: unendliche Fläche -->
+  <main id="viewport" aria-label="Projektfläche">
+    <div id="world"></div>
+  </main>
+
+  <header class="top">
+    <a class="brand" href="#/" aria-label="Startseite">
+      <span>FABIAN</span><span class="acc">SCHLAG</span><span class="mono">PORTFOLIO_</span>
+    </a>
+    <nav class="mono">
+      <button id="btn-overview" data-i18n="overview">Übersicht</button>
+      <button id="btn-index" data-i18n="index">Index</button>
+      <button id="btn-about" data-i18n="about">Über mich</button>
+      <button id="lang" aria-label="Sprache wechseln / switch language">EN</button>
+    </nav>
+  </header>
+
+  <div class="bottom-left mono" id="hint"></div>
+
+  <div class="bottom-right">
+    <div class="zoom mono">
+      <button id="zoom-out" aria-label="Verkleinern">−</button>
+      <button id="zoom-in" aria-label="Vergrößern">+</button>
+    </div>
+    <div class="navigator">
+      <div class="mono nav-t">NAVIGATOR</div>
+      <canvas id="nav-map" width="300" height="210"></canvas>
+    </div>
+  </div>
+
+  <button class="contact-pill mono" id="btn-contact">Kontakt · Contact</button>
+  <aside id="contact" class="panel" hidden>
+    <button class="x mono" id="contact-close" aria-label="Schließen">×</button>
+    <div class="mono">KONTAKT · CONTACT</div>
+    <div id="contact-body"></div>
+  </aside>
+
+  <!-- Ebene 2: Projektgalerie -->
+  <section id="project" hidden>
+    <div class="ptop">
+      <button id="back" class="mono" aria-label="Zurück">←</button>
+      <div id="crumbs" class="mono"></div>
+    </div>
+    <div id="gallery"></div>
+  </section>
+
+  <!-- Index -->
+  <section id="index" hidden>
+    <div class="ptop">
+      <button id="index-close" class="mono" aria-label="Schließen">×</button>
+      <div class="mono">INDEX</div>
+    </div>
+    <div id="index-list"></div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" hidden>
+    <img id="lb-img" alt="">
+    <div id="lb-cap" class="mono"></div>
+    <button id="lb-prev" class="mono" aria-label="Zurück">←</button>
+    <button id="lb-next" class="mono" aria-label="Weiter">→</button>
+    <button id="lb-close" class="mono" aria-label="Schließen">×</button>
+  </div>
+
+  <script src="assets/manifest.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/city.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
