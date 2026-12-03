@@ -4,7 +4,10 @@
 //       "app"   → Kurztext + Card, die zur Anwendung führt
 //       "thesis"→ Titelseite mit versetzt darunterliegenden Seiten, nur auf Anfrage
 //       "about" → Über mich (nicht im Kreis, über die Kopfzeile)
-// loc: Punkt im Stadtmodell (Raster 0–48), auf den das Modell zoomt.
+// geo: was im Hamburg-Modell aufleuchtet
+//   areas  → Flächen (ort1–ort6 aus tools/geo/orte.geojson, elbinsel, wilhelmsburg)
+//   dashed → nur gestrichelte Umrisslinie (z. B. hamburg = Stadtgrenze)
+//   far    → Orte außerhalb Hamburgs (siehe FAR unten): Pfeil vom Stadtrand
 
 window.SITE = {
   name: "Fabian Schlag",
@@ -39,12 +42,20 @@ window.CATEGORIES = [
     lede: { de: "Strategien und Maßnahmen für ganze Quartiere.", en: "Strategies and measures for entire neighbourhoods." } }
 ];
 
+// Orte außerhalb Hamburgs (Pfeil in echter Himmelsrichtung, Luftlinie ab Rathaus)
+window.FAR = {
+  luebeck: { de: "Lübeck", en: "Lübeck", lat: 53.8715, lon: 10.688 },
+  cluj: { de: "Cluj-Napoca", en: "Cluj-Napoca", lat: 46.7712, lon: 23.6236 },
+  lima: { de: "Lima · Ciudad de Dios", en: "Lima · Ciudad de Dios", lat: -12.156, lon: -76.966 },
+  rio: { de: "Rio de Janeiro · Rocinha", en: "Rio de Janeiro · Rocinha", lat: -22.988, lon: -43.248 }
+};
+
 window.PROJECTS = [
   // ── Stadt entwerfen ─────────────────────────────────────────────
   { id: "pro1", cat: "entwerfen", type: "pdf",
     title: "Potentiale Magistrale",
     sub: { de: "Die Magistrale als nutzungsdiverser und attraktiver Aufenthaltsort", en: "The arterial road as a diverse and attractive place to stay" },
-    year: "2024/25", place: "Hamburg · [Magistrale]",
+    year: "2024/25", place: "Hamburg-Wandsbek · Ahrensburger Straße",
     format: { de: "Studienprojekt pro1 · Bericht + Plan A0", en: "Study project pro1 · report + A0 plan" },
     team: "Marvin Höschen, Marlen Otto, Fabian Schlag · TH Lübeck, Prof.in Dr. Kendra Busche, Prof.in Lydia Rintz",
     text: {
@@ -52,7 +63,7 @@ window.PROJECTS = [
       en: "How does a traffic artery become a place people want to stay? Analysis, guiding vision and design for a section of the arterial road – from figure-ground plan to street section. [Your role in the team]"
     },
     tags: ["Städtebaulicher Entwurf", "Bestandsanalyse", "Leitbild"],
-    loc: { x: 9, y: 30 } },
+    geo: { areas: ["ort1"] } },
 
   { id: "pro3", cat: "entwerfen", type: "pdf",
     title: "Ins Blaue hinein planen",
@@ -65,7 +76,7 @@ window.PROJECTS = [
       en: "Hamburg has 16 official bathing spots. What if there were 1000? A utopia between policy, water quality and health – with an assessment matrix, focus areas and visions. [Your role]"
     },
     tags: ["Konzept", "Utopie", "Blaue Infrastruktur"],
-    loc: { x: 25, y: 22 } },
+    geo: { areas: ["ort2", "ort3", "ort4"] } },
 
   // ── Stadt entwickeln ────────────────────────────────────────────
   { id: "pro2", cat: "entwickeln", type: "pdf",
@@ -79,7 +90,7 @@ window.PROJECTS = [
       en: "85 % sealed, not a single park: the Maria Magdalenen quarter in Lübeck’s old town has little room to breathe. Starting from young people’s dreams, the concept unfolds in three fields of action – experiencing nature, connecting paths, creating favourite places – down to a map of concrete measures. [Your role in the team]"
     },
     tags: ["Stadtentwicklungskonzept", "Öffentlicher Raum", "Entsiegelung"],
-    loc: { x: 12, y: 18 } },
+    geo: { far: ["luebeck"] } },
 
   // ── Räume lesen ─────────────────────────────────────────────────
   { id: "ciudad", cat: "lesen", type: "pdf",
@@ -94,7 +105,7 @@ window.PROJECTS = [
     },
     tags: ["Space Syntax", "DepthmapX", "Informelle Stadt"],
     links: [{ label: { de: "Online-Anwendung", en: "Online application" }, url: "", placeholder: true }],
-    loc: { x: 38, y: 9 } },
+    geo: { far: ["lima", "rio"] } },
 
   { id: "ba-kartierung", cat: "lesen", type: "pdf",
     title: "[BA-Kartierung]",
@@ -105,7 +116,7 @@ window.PROJECTS = [
     text: { de: "[Kurzbeschreibung der Kartierung aus der Bachelorarbeit.]", en: "[Short description of the mapping from the bachelor thesis.]" },
     tags: ["Kartierung"],
     placeholders: 4,
-    loc: { x: 15, y: 41 } },
+    geo: { areas: ["ort5"] } },
 
   // ── Stadt erforschen ────────────────────────────────────────────
   { id: "ba", cat: "forschen", type: "thesis",
@@ -119,7 +130,7 @@ window.PROJECTS = [
       en: "How do people arrive in a district that is itself shaped by arrival? Participant observation and interviews in Harburg. [2–3 sentences on findings]"
     },
     tags: ["Ethnographie", "Migration", "Feldforschung"],
-    loc: { x: 17, y: 43 } },
+    geo: { areas: ["ort5"] } },
 
   { id: "ma", cat: "forschen", type: "thesis",
     title: "GeoAI in der Stadtplanung",
@@ -132,7 +143,7 @@ window.PROJECTS = [
       en: "From 2027 Hamburg requires solar green roofs – yet no building-level baseline exists. The thesis shows how GeoAI can derive one from aerial imagery, and what that means for planning."
     },
     tags: ["GeoAI", "U-Net", "Gründach", "Monitoring"],
-    loc: { x: 30, y: 33 } },
+    geo: { areas: ["elbinsel"] } },
 
   // ── Stadt kartieren ────────────────────────────────────────────────
   { id: "wga", cat: "karten", type: "app",
@@ -147,7 +158,7 @@ window.PROJECTS = [
     },
     tags: ["Web-GIS", "MapLibre", "Open Data"],
     links: [{ label: { de: "Atlas öffnen", en: "Open atlas" }, url: "https://fabsilonius.github.io/gruendach-atlas-v6/" }],
-    loc: { x: 31, y: 35 } },
+    geo: { areas: ["elbinsel"] } },
 
   { id: "ciudad3d", cat: "karten", type: "app",
     title: "Ciudad de Dios & Rocinha in 3D",
@@ -161,7 +172,7 @@ window.PROJECTS = [
       { label: { de: "Ciudad de Dios 3D", en: "Ciudad de Dios 3D" }, url: "https://fabsilonius.github.io/Ciudad_3D/" },
       { label: { de: "Rocinha 3D", en: "Rocinha 3D" }, url: "https://fabsilonius.github.io/Rocinha_3D/" }
     ],
-    loc: { x: 40, y: 11 } },
+    geo: { far: ["lima", "rio"] } },
 
   // ── Anders hinsehen ─────────────────────────────────────────────
   { id: "antistyle", cat: "sehen", type: "pdf",
@@ -176,7 +187,7 @@ window.PROJECTS = [
     },
     tags: ["Graffiti", "Collage", "LoD3"],
     placeholders: 1,
-    loc: { x: 7, y: 12 } },
+    geo: { dashed: ["ort6"] } },
 
   { id: "anima", cat: "sehen", type: "pdf",
     title: "InterSpecies / InterSpaces",
@@ -190,7 +201,7 @@ window.PROJECTS = [
     },
     tags: ["Multispecies", "Publikation"],
     links: [{ label: { de: "Bei repOS HCU lesen", en: "Read on repOS HCU" }, url: "https://repos.hcu-hamburg.de/handle/hcu/536" }],
-    loc: { x: 20, y: 7 } },
+    geo: { dashed: ["hamburg"] } },
 
   { id: "lukas-alesa", cat: "sehen", type: "app",
     title: "[Projekt mit Lukas und Alesa]",
@@ -202,7 +213,7 @@ window.PROJECTS = [
     tags: ["Experimentell"],
     links: [{ label: { de: "Ansehen", en: "View" }, url: "", placeholder: true }],
     placeholders: 2,
-    loc: { x: 42, y: 39 } },
+    geo: { areas: ["wilhelmsburg"] } },
 
   // ── Stadt teilen ────────────────────────────────────────────────
   { id: "wellbeing", cat: "teilen", type: "app",
@@ -220,7 +231,7 @@ window.PROJECTS = [
       { label: { de: "Map auf Kumu", en: "Map on Kumu" }, url: "https://kumu.io/SDGColab/well-being-of-youth-in-cluj" },
       { label: { de: "Auf OurCluj", en: "On OurCluj" }, url: "https://ourcluj.city/system-map/" }
     ],
-    loc: { x: 34, y: 44 } },
+    geo: { far: ["cluj"] } },
 
   { id: "youthdata", cat: "teilen", type: "app",
     title: "Youth Data Collective",
@@ -231,7 +242,7 @@ window.PROJECTS = [
     text: { de: "[Kurztext: Was ist das Youth Data Collective, was war deine Aufgabe?]", en: "[Short text: what is the Youth Data Collective, what was your role?]" },
     tags: ["Data Literacy", "Partizipation"],
     links: [{ label: { de: "Auf OurCluj", en: "On OurCluj" }, url: "https://ourcluj.city/system-map/" }],
-    loc: { x: 37, y: 46 } },
+    geo: { far: ["cluj"] } },
 
   { id: "ourcluj-book", cat: "teilen", type: "app",
     title: "Imagining Futures, Sharing Power",
@@ -242,7 +253,7 @@ window.PROJECTS = [
     text: { de: "[Kurztext zum Workbook.]", en: "[Short text about the workbook.]" },
     tags: ["Workbook", "Co-Creation"],
     links: [{ label: { de: "Auf Issuu lesen", en: "Read on Issuu" }, url: "https://issuu.com/ourcluj/docs/ourcluj" }],
-    loc: { x: 32, y: 41 } },
+    geo: { far: ["cluj"] } },
 
   // ── Über mich (nicht im Kreis) ──────────────────────────────────
   // text: Absätze, Links als [Text](URL)
@@ -282,5 +293,5 @@ window.PROJECTS = [
       de: "Deutsch · Chinesisch (Muttersprache) · Englisch (sehr gut) · Rumänisch (A1)",
       en: "German · Chinese (native) · English (fluent) · Romanian (A1)"
     },
-    loc: { x: 24, y: 24 } }
+    geo: {} }
 ];

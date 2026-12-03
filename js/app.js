@@ -139,8 +139,8 @@
     const count = p.type === "app" ? (p.links?.[0]?.url ? new URL(p.links[0].url).hostname : t("linkMissing")) : (im.length ? t("images")(im.length) : t("placeholder"));
     return h("button", {
       class: `stack type-${p.type}`, "data-id": p.id,
-      onmouseenter: () => city && city.fly(p.loc, p.place),
-      onfocus: () => city && city.fly(p.loc, p.place),
+      onmouseenter: () => city && city.fly(p),
+      onfocus: () => city && city.fly(p),
       onmouseleave: () => city && city.fly(null),
       onclick: e => {
         if (moved) return;
@@ -160,7 +160,8 @@
     world.innerHTML = "";
     // Mitte: nur das Stadtmodell
     const cv = h("canvas", { class: "city-cv" });
-    world.append(h("div", { class: "center", style: "left:0;top:0" }, cv));
+    world.append(h("div", { class: "center", style: "left:0;top:0" }, cv,
+      h("div", { class: "mono credit" }, (window.HH && window.HH.credit) || "")));
     CATS.forEach((c, i) => {
       const a = angle(i);
       const x = Math.cos(a) * RX, y = Math.sin(a) * RY;
@@ -173,7 +174,7 @@
           h("p", { class: "lede" }, L(c.lede))),
         h("div", { class: "stacks" }, ps.map(stackEl))));
     });
-    city = new window.City(cv, { zoom: 3.4 });
+    city = new window.City(cv);
   }
 
   // Bewegen & Zoomen
@@ -288,7 +289,7 @@
       p.tags ? h("div", { class: "tags" }, p.tags.map(x => h("span", { class: "chip" }, x))) : null,
       cta.length ? h("div", { class: "cta" }, cta) : null,
       h("figure", { class: "mini" }, mini, h("figcaption", { class: "mono" }, p.place)));
-    requestAnimationFrame(() => new window.City(mini, { static: true, loc: p.loc, zoom: 3.6, label: null }));
+    requestAnimationFrame(() => new window.City(mini, { static: true, project: p }));
     return card;
   }
 
