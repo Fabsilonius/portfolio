@@ -134,14 +134,17 @@ window.PROJECTS = [
     loc: { x: 31, y: 35 } },
 
   { id: "ciudad3d", cat: "karten", type: "app",
-    title: "[Ciudad 3D-Animation]",
-    sub: { de: "[Untertitel]", en: "[Subtitle]" },
-    year: "2025", place: "Ciudad de Dios, Lima",
-    format: { de: "3D-Animation", en: "3D animation" },
+    title: "Ciudad de Dios & Rocinha in 3D",
+    sub: { de: "Zwei informelle Siedlungen als 3D-Modell im Browser", en: "Two informal settlements as 3D models in the browser" },
+    year: "2025", place: "Lima · Rio de Janeiro",
+    format: { de: "3D-Web-Anwendung", en: "3D web application" },
     team: "[…]",
-    text: { de: "[Kurztext zur Animation.]", en: "[Short text about the animation.]" },
-    tags: ["3D", "Animation"],
-    links: [{ label: { de: "Animation ansehen", en: "View animation" }, url: "", placeholder: true }],
+    text: { de: "[Kurztext zur 3D-Anwendung – gehört zur Space-Syntax-Analyse „Hierarchie und Kollektiv“.]", en: "[Short text about the 3D application – part of the space syntax study “Hierarchy and Collective”.]" },
+    tags: ["3D", "Web"],
+    links: [
+      { label: { de: "Ciudad de Dios 3D", en: "Ciudad de Dios 3D" }, url: "https://fabsilonius.github.io/Ciudad_3D/" },
+      { label: { de: "Rocinha 3D", en: "Rocinha 3D" }, url: "https://fabsilonius.github.io/Rocinha_3D/" }
+    ],
     loc: { x: 40, y: 11 } },
 
   // ── Anders hinsehen ─────────────────────────────────────────────
