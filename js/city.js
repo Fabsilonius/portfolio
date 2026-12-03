@@ -47,11 +47,14 @@
     if (!p || !p.geo || !HH) return null;
     if (focusCache.has(p.id)) return focusCache.get(p.id);
     const g = p.geo, A = HH.areas;
-    const solid = (g.areas || []).filter(k => A[k]).map(k => A[k]);
+    // punktartige Orte (unter 120 m) nur als X, nicht als Fläche
+    const isPoint = a => Math.max(a.bbox[2] - a.bbox[0], a.bbox[3] - a.bbox[1]) < 120;
+    const sel = (g.areas || []).filter(k => A[k]).map(k => A[k]);
+    const solid = sel.filter(a => !isPoint(a)), points = sel.filter(isPoint);
     const dashed = (g.dashed || []).filter(k => A[k]).map(k => A[k]);
     const far = (g.far || []).map(k => (window.FAR || {})[k]).filter(Boolean);
-    const all = solid.concat(dashed);
-    const f = { solid, dashed, far, all, whole: dashed.includes(A.hamburg), label: p.place };
+    const all = sel.concat(dashed);
+    const f = { solid, points, dashed, far, all, whole: dashed.includes(A.hamburg), label: p.place };
     focusCache.set(p.id, f);
     return f;
   }
@@ -177,29 +180,29 @@
         for (const s of f.dashed) { this.path(ctx, s.rings); ctx.lineWidth = 1.6 * u; ctx.stroke(); }
         ctx.setLineDash([]);
         this.drawPins(ctx, f);
-        this.drawFar(ctx, f);
-        this.drawLabel(ctx, f);
+        this.drawFar(ctx, f);   // Beschriftung nur für Orte außerhalb Hamburgs
         ctx.globalAlpha = 1;
       }
     }
 
     drawPins(ctx, f) {
       const u = this.u;
-      for (const s of f.solid) {
+      for (const s of f.points.concat(f.solid)) {
         const [x0, y0, x1, y1] = s.bbox;
-        if ((x1 - x0) * this.cam.k > 18 * u) continue;
+        if (!f.points.includes(s) && (x1 - x0) * this.cam.k > 18 * u) continue;
         const cx = this.sx((x0 + x1) / 2), cy = this.sy((y0 + y1) / 2);
-        ctx.fillStyle = ACC; ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5 * u;
-        ctx.beginPath(); ctx.arc(cx, cy, 5 * u, 0, 7); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.arc(cx, cy, 11 * u, 0, 7); ctx.strokeStyle = ACC; ctx.lineWidth = 1.2 * u; ctx.stroke();
+        // kleine Orte als X
+        const r = 9 * u;
+        ctx.lineCap = "round";
+        for (const [w, c] of [[5 * u, "#fff"], [2.6 * u, ACC]]) {
+          ctx.strokeStyle = c; ctx.lineWidth = w;
+          ctx.beginPath();
+          ctx.moveTo(cx - r, cy - r); ctx.lineTo(cx + r, cy + r);
+          ctx.moveTo(cx + r, cy - r); ctx.lineTo(cx - r, cy + r);
+          ctx.stroke();
+        }
+        ctx.lineCap = "butt";
       }
-    }
-
-    drawLabel(ctx, f) {
-      if (!f.label || f.far.length || f.whole || !f.all.length || this.opts.static) return;
-      let top = Infinity, x0 = Infinity, x1 = -Infinity;
-      for (const s of f.all) { x0 = Math.min(x0, s.bbox[0]); x1 = Math.max(x1, s.bbox[2]); top = Math.min(top, this.sy(s.bbox[3])); }
-      this.tag(ctx, this.sx((x0 + x1) / 2), Math.max(top - 30 * this.u, 28 * this.u), f.label);
     }
 
     tag(ctx, x, y, text) {
