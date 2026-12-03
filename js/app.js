@@ -119,8 +119,10 @@
     apply();
   }
 
-  // Positionen: 7 Cluster auf einer Ellipse um das Stadtmodell
+  // Positionen: Cluster auf einer Ellipse um das Stadtmodell.
+  // Start so versetzt, dass die ersten beiden symmetrisch oben stehen.
   const RX = 1800, RY = 1250;
+  const angle = i => -Math.PI / 2 - Math.PI / CATS.length + i * (2 * Math.PI / CATS.length);
 
   function stackEl(p) {
     const im = imgs(p);
@@ -156,21 +158,16 @@
 
   function buildCanvas() {
     world.innerHTML = "";
-    // Mitte: Stadtmodell + Titel
+    // Mitte: nur das Stadtmodell
     const cv = h("canvas", { class: "city-cv" });
-    world.append(h("div", { class: "center", style: "left:0;top:0" },
-      h("div", { class: "hero" },
-        h("div", { class: "mono kicker" }, L(SITE.role)),
-        h("h1", {}, h("span", {}, "FABIAN"), h("span", { class: "acc" }, "SCHLAG")),
-        h("p", { class: "claim" }, L(SITE.claim))),
-      cv));
+    world.append(h("div", { class: "center", style: "left:0;top:0" }, cv));
     CATS.forEach((c, i) => {
-      const a = -Math.PI / 2 + i * (2 * Math.PI / CATS.length);
+      const a = angle(i);
       const x = Math.cos(a) * RX, y = Math.sin(a) * RY;
       const ps = projectsOf(c.id);
-      world.append(h("section", { class: `cluster${c.id === "about" ? " about" : ""}`, "data-cat": c.id, style: `left:${x}px;top:${y}px` },
+      world.append(h("section", { class: `cluster${i < 2 ? " lead" : ""}`, "data-cat": c.id, style: `left:${x}px;top:${y}px` },
         h("header", { onclick: () => { if (!moved) zoomToCluster(c.id); } },
-          h("div", { class: "mono idx" }, `0${i + 1}` + (c.id === "about" ? "" : ` · ${t("projects")(ps.length)}`)),
+          h("div", { class: "mono idx" }, `0${i + 1} · ${t("projects")(ps.length)}`),
           h("h2", {}, L(c)),
           h("div", { class: "mono sub" }, (lang === "de" ? c.en : c.de).toUpperCase()),
           h("p", { class: "lede" }, L(c.lede))),
@@ -228,7 +225,7 @@
     ctx.fillStyle = "#d6d6d2";
     ctx.fillRect(ox - 650 * k, oy - 400 * k, 1300 * k, 800 * k);
     CATS.forEach((c, i) => {
-      const a = -Math.PI / 2 + i * (2 * Math.PI / CATS.length);
+      const a = angle(i);
       const x = ox + Math.cos(a) * RX * k, y = oy + Math.sin(a) * RY * k;
       const n = Math.max(1, projectsOf(c.id).length);
       ctx.fillStyle = "#bdbdb8";
@@ -251,6 +248,21 @@
   // ── Ebene 2: Projekt ───────────────────────────────────────────
   const layer = $("#project"), gallery = $("#gallery"), crumbs = $("#crumbs");
 
+  // Text: String oder Liste von Absätzen; [Text](URL) wird zum Link
+  function richText(v) {
+    const paras = Array.isArray(v) ? v : [v];
+    return paras.map(par => {
+      const p = h("p", { class: "text" });
+      let last = 0;
+      for (const m of par.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)) {
+        p.append(par.slice(last, m.index), h("a", { href: m[2], target: "_blank", rel: "noopener" }, m[1]));
+        last = m.index + m[0].length;
+      }
+      p.append(par.slice(last));
+      return p;
+    });
+  }
+
   function metaRow(k, v) { return v ? h("div", { class: "row" }, h("span", { class: "mono k" }, k), h("span", {}, v)) : null; }
 
   function overviewCard(p) {
@@ -261,11 +273,11 @@
     (p.links || []).forEach(l => cta.push(l.url
       ? h("a", { class: "btn" + (p.type === "app" ? " solid" : ""), href: l.url, target: "_blank", rel: "noopener" }, L(l.label), " ↗")
       : h("span", { class: "btn ghost" }, L(l.label), " · ", t("linkMissing"))));
-    const card = h("article", { class: "gcard overview" },
-      h("div", { class: "mono chipline" }, h("span", { class: "chip acc" }, t("overviewCard")), h("span", {}, L(c).toUpperCase())),
+    const card = h("article", { class: "gcard overview" + (p.type === "about" ? " about" : "") },
+      h("div", { class: "mono chipline" }, h("span", { class: "chip acc" }, t("overviewCard")), h("span", {}, (c ? L(c) : t("about")).toUpperCase())),
       h("h2", {}, p.title),
       h("p", { class: "sub" }, L(p.sub)),
-      h("p", { class: "text" }, L(p.text)),
+      richText(L(p.text)),
       p.type === "about" ? [
         h("h3", { class: "mono" }, t("stations")),
         h("ol", { class: "stations" }, p.stations.map(s => h("li", {}, h("span", { class: "mono" }, s.when), h("span", {}, L(s))))),
@@ -319,10 +331,10 @@
     if (!p) return closeProject();
     const c = cat(p.cat);
     crumbs.innerHTML = "";
-    crumbs.append(
+    crumbs.append(...[
       h("a", { href: "#/", onclick: e => { e.preventDefault(); go("#/"); } }, t("overview")), h("span", {}, "/"),
-      h("a", { href: "#/", onclick: e => { e.preventDefault(); go("#/"); setTimeout(() => zoomToCluster(p.cat), 50); } }, L(c)), h("span", {}, "/"),
-      h("b", {}, p.title));
+      ...(c ? [h("a", { href: "#/", onclick: e => { e.preventDefault(); go("#/"); setTimeout(() => zoomToCluster(p.cat), 50); } }, L(c)), h("span", {}, "/")] : []),
+      h("b", {}, p.type === "about" ? t("about") : p.title)]);
     gallery.innerHTML = "";
     gallery.append(overviewCard(p));
     const im = imgs(p);

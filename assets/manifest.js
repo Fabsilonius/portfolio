@@ -359,5 +359,49 @@ window.ASSETS = {
    "w": 1143,
    "h": 1200
   }
+ ],
+ "pro2": [
+  {
+   "src": "assets/p/pro2/a000.jpg",
+   "thumb": "assets/p/pro2/a000_t.jpg",
+   "w": 848,
+   "h": 1200
+  },
+  {
+   "src": "assets/p/pro2/b_strategie00.jpg",
+   "thumb": "assets/p/pro2/b_strategie00_t.jpg",
+   "w": 848,
+   "h": 1200
+  },
+  {
+   "src": "assets/p/pro2/c_massnahmen00.jpg",
+   "thumb": "assets/p/pro2/c_massnahmen00_t.jpg",
+   "w": 977,
+   "h": 1200
+  },
+  {
+   "src": "assets/p/pro2/d_analyse00.jpg",
+   "thumb": "assets/p/pro2/d_analyse00_t.jpg",
+   "w": 848,
+   "h": 1200
+  },
+  {
+   "src": "assets/p/pro2/e_kontext00.jpg",
+   "thumb": "assets/p/pro2/e_kontext00_t.jpg",
+   "w": 849,
+   "h": 1200
+  },
+  {
+   "src": "assets/p/pro2/f_mobil00.jpg",
+   "thumb": "assets/p/pro2/f_mobil00_t.jpg",
+   "w": 837,
+   "h": 1200
+  },
+  {
+   "src": "assets/p/pro2/g_oeffraum00.jpg",
+   "thumb": "assets/p/pro2/g_oeffraum00_t.jpg",
+   "w": 916,
+   "h": 1200
+  }
  ]
 };

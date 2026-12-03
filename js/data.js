@@ -3,7 +3,7 @@
 // type: "pdf"   → Seitenvorschau, Volltext auf Anfrage
 //       "app"   → Kurztext + Card, die zur Anwendung führt
 //       "thesis"→ Titelseite mit versetzt darunterliegenden Seiten, nur auf Anfrage
-//       "about" → Über mich
+//       "about" → Über mich (nicht im Kreis, über die Kopfzeile)
 // loc: Punkt im Stadtmodell (Raster 0–48), auf den das Modell zoomt.
 
 window.SITE = {
@@ -20,21 +20,23 @@ window.SITE = {
   }
 };
 
+// Reihenfolge = Position im Kreis, im Uhrzeigersinn ab oben links.
+// Die ersten beiden stehen oben und fallen zuerst ins Auge.
 window.CATEGORIES = [
   { id: "entwerfen", de: "Stadt entwerfen", en: "Designing the City",
     lede: { de: "Entwürfe vom Ort bis zur Magistrale.", en: "Designs from a single site to the arterial road." } },
+  { id: "karten", de: "Stadt kartieren", en: "Mapping the City",
+    lede: { de: "Geodaten als Werkzeug, online nutzbar.", en: "Geodata as a tool, usable online." } },
   { id: "lesen", de: "Räume lesen", en: "Reading Space",
     lede: { de: "Analysen von Netz, Dichte und Gestalt.", en: "Analysing networks, density and form." } },
   { id: "forschen", de: "Stadt erforschen", en: "Researching the City",
     lede: { de: "Abschlussarbeiten: Ethnographie und GeoAI.", en: "Theses: ethnography and GeoAI." } },
-  { id: "karten", de: "Karten bauen", en: "Building Maps",
-    lede: { de: "Geodaten als Werkzeug, online nutzbar.", en: "Geodata as a tool, usable online." } },
   { id: "sehen", de: "Anders hinsehen", en: "Looking Differently",
     lede: { de: "Kulturelle und künstlerische Annäherungen an urbane Phänomene.", en: "Cultural and artistic approaches to urban phenomena." } },
   { id: "teilen", de: "Stadt teilen", en: "Sharing the City",
     lede: { de: "Beteiligung: Werkzeuge, mit denen Menschen mitreden.", en: "Participation: tools that give people a say." } },
-  { id: "about", de: "Über mich", en: "About",
-    lede: { de: "Stationen als Student, Mitarbeiter und Selbstständiger.", en: "Stations as a student, employee and freelancer." } }
+  { id: "entwickeln", de: "Stadt entwickeln", en: "Developing the City",
+    lede: { de: "Strategien und Maßnahmen für ganze Quartiere.", en: "Strategies and measures for entire neighbourhoods." } }
 ];
 
 window.PROJECTS = [
@@ -64,6 +66,20 @@ window.PROJECTS = [
     },
     tags: ["Konzept", "Utopie", "Blaue Infrastruktur"],
     loc: { x: 25, y: 22 } },
+
+  // ── Stadt entwickeln ────────────────────────────────────────────
+  { id: "pro2", cat: "entwickeln", type: "pdf",
+    title: "Träume – Räume – Bäume",
+    sub: { de: "Stadtentwicklungskonzept für das Maria-Magdalenen-Quartier", en: "Urban development concept for the Maria Magdalenen quarter" },
+    year: "2025", place: "Lübeck · Altstadt, Maria-Magdalenen-Quartier",
+    format: { de: "Studienprojekt pro2 · 2 Plakate A1 + Karten", en: "Study project pro2 · 2 A1 posters + maps" },
+    team: "Ulv-Søren Dellmuth, Leon Denecke, Fabian Schlag, Annemarie Skrzynski-Fox · TH Lübeck, Studienprojekt Stadt und Quartier",
+    text: {
+      de: "85 % versiegelt, kein einziger Park: Das Maria-Magdalenen-Quartier in der Lübecker Altstadt hat kaum Platz zum Durchatmen. Ausgehend von den Träumen junger Menschen entsteht ein Konzept in drei Handlungsfeldern – Natur erleben, Wege verbinden, Lieblingsorte schaffen – bis hinunter zur Maßnahmenkarte. [Deine Rolle im Team]",
+      en: "85 % sealed, not a single park: the Maria Magdalenen quarter in Lübeck’s old town has little room to breathe. Starting from young people’s dreams, the concept unfolds in three fields of action – experiencing nature, connecting paths, creating favourite places – down to a map of concrete measures. [Your role in the team]"
+    },
+    tags: ["Stadtentwicklungskonzept", "Öffentlicher Raum", "Entsiegelung"],
+    loc: { x: 12, y: 18 } },
 
   // ── Räume lesen ─────────────────────────────────────────────────
   { id: "ciudad", cat: "lesen", type: "pdf",
@@ -118,7 +134,7 @@ window.PROJECTS = [
     tags: ["GeoAI", "U-Net", "Gründach", "Monitoring"],
     loc: { x: 30, y: 33 } },
 
-  // ── Karten bauen ────────────────────────────────────────────────
+  // ── Stadt kartieren ────────────────────────────────────────────────
   { id: "wga", cat: "karten", type: "app",
     title: "Wilhelmsburger Gründach-Atlas",
     sub: { de: "Interaktiver Atlas aus der Masterthesis", en: "Interactive atlas from the master thesis" },
@@ -228,21 +244,39 @@ window.PROJECTS = [
     links: [{ label: { de: "Auf Issuu lesen", en: "Read on Issuu" }, url: "https://issuu.com/ourcluj/docs/ourcluj" }],
     loc: { x: 32, y: 41 } },
 
-  // ── Über mich ───────────────────────────────────────────────────
+  // ── Über mich (nicht im Kreis) ──────────────────────────────────
+  // text: Absätze, Links als [Text](URL)
   { id: "about", cat: "about", type: "about",
     title: "Fabian Schlag",
     sub: { de: "Stadtplaner und Kulturwissenschaftler, Hamburg", en: "Urban planner and cultural scientist, Hamburg" },
     year: "", place: "Hamburg-Wilhelmsburg",
     text: {
-      de: "[2–4 Sätze über dich: Was treibt dich an, wie arbeitest du, was suchst du?]",
-      en: "[2–4 sentences about you: what drives you, how do you work, what are you looking for?]"
+      de: [
+        "Ich bin Fabian Schlag. Mich bewegt, wie Menschen in Städten zusammenleben und wie Räume entstehen, in denen das gut gelingt.",
+        "Gewachsen bin ich mit Kopf, Herz und Hand: Dieser Leitgedanke der Waldorfpädagogik hat mich an der [Waldorfschule Krefeld](https://waldorfschule-krefeld.de/) bis zum Abitur begleitet.",
+        "An der HafenCity Universität Hamburg habe ich im Bachelor [Kultur der Metropole](https://www.hcu-hamburg.de/bachelor/kultur-der-metropole/) gelernt, die vielen Schichten einer Stadt zu lesen. Bevor wir planen, müssen wir verstehen, wie das Alltagsleben in einem Viertel funktioniert, als räumliche Konstellation, als soziales Gewebe und als Arrangement aus Praktiken …",
+        "Nebenbei war ich in der [Fachbibliothek der Universität](https://www.hcu-hamburg.de/bibliothek) und später bei der Stadtkommunikationsagentur [Superurban](https://superurban.de/) in der partizipativen Planung bis 2022 tätig.",
+        "Danach führte mich mein Weg bis 2024 in die Selbstständigkeit. Gemeinsam mit [Barbara Bulc](http://gd-impact.org/our_team/barbara-bulc/) im [SDG Colab](https://sdg-colab.org/) und in Zusammenarbeit mit der [Fondation Botnar](https://fondationbotnar.org/) habe ich Projekte mit jungen Communities in [Cluj-Napoca](https://ourcluj.city/) und [Tanga](https://www.tangayetu.or.tz/) unterstützt.",
+        "Dann zog es mich zu dem, was in meinem Werkzeugkasten noch fehlte. Im [Master Stadtplanung](https://www.th-luebeck.de/alt-hochschule/fachbereich-bauwesen/studiengaenge/stadtplanung-msc/uebersicht/) an der TH Lübeck kamen Gestalten und Entwerfen, Geoinformatik und quantitative Raumanalysen hinzu. Parallel habe ich bei der [IBA Hamburg](https://www.iba-hamburg.de/de/) an der Entwicklung von Quartieren mitgearbeitet. In meiner Masterthesis habe ich mich schließlich der Kartierung von Gründächern mit GeoAI gewidmet und dafür den Blick von oben gewagt. Damit beendete ich das Studium 2026.",
+        "Heute bringe ich beides zusammen: genau hinschauen und mutig gestalten. Mit Gespür für Menschen und Blick für Daten, mit qualitativen wie quantitativen Methoden."
+      ],
+      en: [
+        "I’m Fabian Schlag. What moves me is how people live together in cities – and how spaces come about in which that works well.",
+        "I grew up with head, heart and hand: this guiding idea of Waldorf education accompanied me at the [Waldorfschule Krefeld](https://waldorfschule-krefeld.de/) through to my Abitur.",
+        "At HafenCity University Hamburg, my bachelor’s in [Metropolitan Culture](https://www.hcu-hamburg.de/bachelor/kultur-der-metropole/) taught me to read the many layers of a city. Before we plan, we need to understand how everyday life in a neighbourhood works – as a spatial constellation, as a social fabric and as an arrangement of practices …",
+        "Alongside my studies I worked at the [university library](https://www.hcu-hamburg.de/bibliothek) and later in participatory planning at the urban communication agency [Superurban](https://superurban.de/) until 2022.",
+        "From there my path led me into freelance work until 2024. Together with [Barbara Bulc](http://gd-impact.org/our_team/barbara-bulc/) at [SDG Colab](https://sdg-colab.org/) and in cooperation with [Fondation Botnar](https://fondationbotnar.org/), I supported projects with young communities in [Cluj-Napoca](https://ourcluj.city/) and [Tanga](https://www.tangayetu.or.tz/).",
+        "Then I was drawn to what was still missing from my toolbox. The [master’s in Urban Planning](https://www.th-luebeck.de/alt-hochschule/fachbereich-bauwesen/studiengaenge/stadtplanung-msc/uebersicht/) at TH Lübeck added design, geoinformatics and quantitative spatial analysis. In parallel I worked on neighbourhood development at [IBA Hamburg](https://www.iba-hamburg.de/de/). In my master’s thesis I turned to mapping green roofs with GeoAI – daring to take the view from above. I completed my studies with it in 2026.",
+        "Today I bring both together: looking closely and designing boldly. With a feel for people and an eye for data, with qualitative as well as quantitative methods."
+      ]
     },
     stations: [
+      { when: "[Jahr]", de: "Abitur, Waldorfschule Krefeld", en: "Abitur, Waldorfschule Krefeld" },
+      { when: "–2022", de: "Fachbibliothek HCU · Superurban, partizipative Planung", en: "HCU library · Superurban, participatory planning" },
       { when: "2022", de: "B.A. Kultur der Metropole, HafenCity Universität Hamburg", en: "B.A. Metropolitan Culture, HafenCity University Hamburg" },
+      { when: "2022–24", de: "Selbstständig · SDG Colab, Fondation Botnar · Cluj-Napoca, Tanga", en: "Freelance · SDG Colab, Fondation Botnar · Cluj-Napoca, Tanga" },
       { when: "[Jahr]", de: "100 Tage im Kloster Plum Village, Frankreich", en: "100 days at Plum Village monastery, France" },
-      { when: "[Jahr]", de: "OurCluj / SDG CoLab, Cluj-Napoca – [Rolle]", en: "OurCluj / SDG CoLab, Cluj-Napoca – [role]" },
-      { when: "[Jahr]", de: "[Mitarbeit / Selbstständigkeit]", en: "[Employment / freelance]" },
-      { when: "2026", de: "M.Sc. Stadtplanung, TH Lübeck", en: "M.Sc. Urban Planning, TH Lübeck" }
+      { when: "2024–26", de: "M.Sc. Stadtplanung, TH Lübeck · parallel IBA Hamburg", en: "M.Sc. Urban Planning, TH Lübeck · alongside IBA Hamburg" }
     ],
     languages: {
       de: "Deutsch · Chinesisch (Muttersprache) · Englisch (sehr gut) · Rumänisch (A1)",

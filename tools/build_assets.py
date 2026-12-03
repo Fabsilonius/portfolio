@@ -35,7 +35,18 @@ REDACT = {
     "ma": ["390419"],
 }
 
+# ONLY=pro2 → nur dieses Projekt neu bauen, Rest des Manifests bleibt
+ONLY = os.environ.get("ONLY")
+MANIFEST = os.path.join(ROOT, "assets", "manifest.js")
 manifest = {}
+if ONLY and os.path.exists(MANIFEST):
+    raw = open(MANIFEST).read()
+    manifest = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+    manifest.pop(ONLY, None)
+
+
+def skip(pid):
+    return bool(ONLY) and pid != ONLY
 
 
 def save(img, pid, name):
@@ -70,6 +81,8 @@ def render(page, long_edge=BIG * 1.6, redact=None):
 
 
 def pdf_pages(pid, path, pages=None, n=8, prefix="s", redact_first=None):
+    if skip(pid):
+        return
     doc = fitz.open(path)
     if pages is None:
         step = max(1, doc.page_count // n)
@@ -88,6 +101,8 @@ def pdf_pages(pid, path, pages=None, n=8, prefix="s", redact_first=None):
 
 
 def photo(pid, path, name):
+    if skip(pid):
+        return
     with tempfile.TemporaryDirectory() as t:
         src = path
         if path.lower().endswith(".heic"):
@@ -98,13 +113,25 @@ def photo(pid, path, name):
         save(img, pid, name)  # neu kodiert, ohne EXIF/GPS
 
 
-if os.path.isdir(OUT):
+if ONLY:
+    shutil.rmtree(os.path.join(OUT, ONLY), ignore_errors=True)
+elif os.path.isdir(OUT):
     shutil.rmtree(OUT)
 
 # Entwerfen
 pdf_pages("pro1", f"{P}/Pro 1/Kopie von Plan_Pro1_Stegreif_Abgabe.pdf", pages=[0], n=1, prefix="plan")
 pdf_pages("pro1", f"{P}/Pro 1/Kopie von Druck_Abschlussbericht_pro1.pdf", n=8)
 pdf_pages("pro3", f"{P}/Pro 3/Kopie von Broschüre_final.pdf", n=9)
+
+# Stadt entwickeln: Pro 2 (liegt in „Sonstiges“, freigegeben)
+pro2 = f"{P}/Sonstiges/Pro 2"
+pdf_pages("pro2", f"{pro2}/A1.pdf", pages=[1], n=1, prefix="a0")
+pdf_pages("pro2", f"{pro2}/strategiekarte final final .pdf", pages=[0], n=1, prefix="b_strategie")
+pdf_pages("pro2", f"{pro2}/Massnahmenkarte 20250802.pdf", pages=[0], n=1, prefix="c_massnahmen")
+pdf_pages("pro2", f"{pro2}/A1.pdf", pages=[0], n=1, prefix="d_analyse")
+pdf_pages("pro2", f"{pro2}/Kontextkarte.pdf", pages=[0], n=1, prefix="e_kontext")
+pdf_pages("pro2", f"{pro2}/Mobilität_Ohne_Isochrone_Neu.pdf", pages=[0], n=1, prefix="f_mobil")
+pdf_pages("pro2", f"{pro2}/Öffentlicher Raum_Neu.pdf", pages=[0], n=1, prefix="g_oeffraum")
 
 # Räume lesen
 dichte = f"{P}/Dichte: Space-Syntax Analyse"
@@ -120,7 +147,7 @@ pdf_pages("ma", f"{P}/Masterthesis/Kopie von Schlag_Fabian_390419_Masterthesis_S
 
 # Karten bauen
 atlas = os.path.expanduser("~/portfolio-gruendach-atlas/docs/img/atlas.png")
-if os.path.exists(atlas):
+if os.path.exists(atlas) and not skip("wga"):
     save(Image.open(atlas), "wga", "atlas")
 
 # Anders sehen
@@ -137,7 +164,7 @@ pdf_pages("anima", f"{P}/Anima Urbis/Kopie von InterSpecies_InterSpacespdf.pdf",
 # Über mich
 seen = set()
 k = 0
-for f in sorted(os.listdir(f"{P}/Photos")):
+for f in ([] if skip("about") else sorted(os.listdir(f"{P}/Photos"))):
     fp = f"{P}/Photos/{f}"
     h = hashlib.md5(open(fp, "rb").read()).hexdigest()
     if h in seen:
@@ -146,7 +173,7 @@ for f in sorted(os.listdir(f"{P}/Photos")):
     photo("about", fp, f"foto{k:02d}")
     k += 1
 
-with open(os.path.join(ROOT, "assets", "manifest.js"), "w") as fh:
+with open(MANIFEST, "w") as fh:
     fh.write("// automatisch erzeugt von tools/build_assets.py\nwindow.ASSETS = ")
     json.dump(manifest, fh, indent=1)
     fh.write(";\n")
