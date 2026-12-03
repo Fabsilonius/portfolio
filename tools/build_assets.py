@@ -84,7 +84,8 @@ def pdf_pages(pid, path, pages=None, n=8, prefix="s", redact_first=None):
     if skip(pid):
         return
     doc = fitz.open(path)
-    if pages is None:
+    auto = pages is None                    # nur automatisch gewählte Seiten auf Leere prüfen
+    if auto:
         step = max(1, doc.page_count // n)
         pages = list(range(0, doc.page_count, step))
     k = 0
@@ -92,7 +93,7 @@ def pdf_pages(pid, path, pages=None, n=8, prefix="s", redact_first=None):
         if i >= doc.page_count:
             continue
         img = render(doc[i], redact=redact_first if i == 0 else None)
-        if i != 0 and blank(img):
+        if auto and i != 0 and blank(img):
             continue
         save(img, pid, f"{prefix}{k:02d}")
         k += 1
@@ -120,8 +121,11 @@ elif os.path.isdir(OUT):
 
 # Entwerfen
 pdf_pages("pro1", f"{P}/Pro 1/Kopie von Plan_Pro1_Stegreif_Abgabe.pdf", pages=[0], n=1, prefix="plan")
-pdf_pages("pro1", f"{P}/Pro 1/Kopie von Druck_Abschlussbericht_pro1.pdf", n=8)
-pdf_pages("pro3", f"{P}/Pro 3/Kopie von Broschüre_final.pdf", n=9)
+# Seiten = Seitenzahlen im PDF (1-basiert), in der gewünschten Reihenfolge
+pdf_pages("pro1", f"{P}/Pro 1/Kopie von Druck_Abschlussbericht_pro1.pdf",
+          pages=[p - 1 for p in (1, 21, 27, 32, 18, 25)], n=6)
+pdf_pages("pro3", f"{P}/Pro 3/Kopie von Broschüre_final.pdf",
+          pages=[p - 1 for p in (1, 13, 12, 20, 26, 28, 25, 23)], n=8)
 
 # Stadt entwickeln: Pro 2 (liegt in „Sonstiges“, freigegeben)
 pro2 = f"{P}/Sonstiges/Pro 2"

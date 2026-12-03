@@ -1,111 +1,5 @@
 // automatisch erzeugt von tools/build_assets.py
 window.ASSETS = {
- "pro1": [
-  {
-   "src": "assets/p/pro1/plan00.jpg",
-   "thumb": "assets/p/pro1/plan00_t.jpg",
-   "w": 1557,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/pro1/s00.jpg",
-   "thumb": "assets/p/pro1/s00_t.jpg",
-   "w": 1569,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/pro1/s01.jpg",
-   "thumb": "assets/p/pro1/s01_t.jpg",
-   "w": 1569,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/pro1/s02.jpg",
-   "thumb": "assets/p/pro1/s02_t.jpg",
-   "w": 1569,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/pro1/s03.jpg",
-   "thumb": "assets/p/pro1/s03_t.jpg",
-   "w": 1569,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/pro1/s04.jpg",
-   "thumb": "assets/p/pro1/s04_t.jpg",
-   "w": 1569,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/pro1/s05.jpg",
-   "thumb": "assets/p/pro1/s05_t.jpg",
-   "w": 1569,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/pro1/s06.jpg",
-   "thumb": "assets/p/pro1/s06_t.jpg",
-   "w": 1569,
-   "h": 2200
-  }
- ],
- "pro3": [
-  {
-   "src": "assets/p/pro3/s00.jpg",
-   "thumb": "assets/p/pro3/s00_t.jpg",
-   "w": 1556,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/pro3/s01.jpg",
-   "thumb": "assets/p/pro3/s01_t.jpg",
-   "w": 2200,
-   "h": 1556
-  },
-  {
-   "src": "assets/p/pro3/s02.jpg",
-   "thumb": "assets/p/pro3/s02_t.jpg",
-   "w": 2200,
-   "h": 1556
-  },
-  {
-   "src": "assets/p/pro3/s03.jpg",
-   "thumb": "assets/p/pro3/s03_t.jpg",
-   "w": 2200,
-   "h": 1556
-  },
-  {
-   "src": "assets/p/pro3/s04.jpg",
-   "thumb": "assets/p/pro3/s04_t.jpg",
-   "w": 2200,
-   "h": 1556
-  },
-  {
-   "src": "assets/p/pro3/s05.jpg",
-   "thumb": "assets/p/pro3/s05_t.jpg",
-   "w": 2200,
-   "h": 1556
-  },
-  {
-   "src": "assets/p/pro3/s06.jpg",
-   "thumb": "assets/p/pro3/s06_t.jpg",
-   "w": 2200,
-   "h": 1556
-  },
-  {
-   "src": "assets/p/pro3/s07.jpg",
-   "thumb": "assets/p/pro3/s07_t.jpg",
-   "w": 2200,
-   "h": 1556
-  },
-  {
-   "src": "assets/p/pro3/s08.jpg",
-   "thumb": "assets/p/pro3/s08_t.jpg",
-   "w": 2200,
-   "h": 1556
-  }
- ],
  "pro2": [
   {
    "src": "assets/p/pro2/a000.jpg",
@@ -348,6 +242,100 @@ window.ASSETS = {
    "thumb": "assets/p/about/foto03_t.jpg",
    "w": 2200,
    "h": 990
+  }
+ ],
+ "pro3": [
+  {
+   "src": "assets/p/pro3/s00.jpg",
+   "thumb": "assets/p/pro3/s00_t.jpg",
+   "w": 1556,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/pro3/s01.jpg",
+   "thumb": "assets/p/pro3/s01_t.jpg",
+   "w": 2200,
+   "h": 1556
+  },
+  {
+   "src": "assets/p/pro3/s02.jpg",
+   "thumb": "assets/p/pro3/s02_t.jpg",
+   "w": 2200,
+   "h": 1556
+  },
+  {
+   "src": "assets/p/pro3/s03.jpg",
+   "thumb": "assets/p/pro3/s03_t.jpg",
+   "w": 2200,
+   "h": 1556
+  },
+  {
+   "src": "assets/p/pro3/s04.jpg",
+   "thumb": "assets/p/pro3/s04_t.jpg",
+   "w": 2200,
+   "h": 1556
+  },
+  {
+   "src": "assets/p/pro3/s05.jpg",
+   "thumb": "assets/p/pro3/s05_t.jpg",
+   "w": 2200,
+   "h": 1556
+  },
+  {
+   "src": "assets/p/pro3/s06.jpg",
+   "thumb": "assets/p/pro3/s06_t.jpg",
+   "w": 2200,
+   "h": 1556
+  },
+  {
+   "src": "assets/p/pro3/s07.jpg",
+   "thumb": "assets/p/pro3/s07_t.jpg",
+   "w": 2200,
+   "h": 1556
+  }
+ ],
+ "pro1": [
+  {
+   "src": "assets/p/pro1/plan00.jpg",
+   "thumb": "assets/p/pro1/plan00_t.jpg",
+   "w": 1557,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/pro1/s00.jpg",
+   "thumb": "assets/p/pro1/s00_t.jpg",
+   "w": 1569,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/pro1/s01.jpg",
+   "thumb": "assets/p/pro1/s01_t.jpg",
+   "w": 1569,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/pro1/s02.jpg",
+   "thumb": "assets/p/pro1/s02_t.jpg",
+   "w": 1569,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/pro1/s03.jpg",
+   "thumb": "assets/p/pro1/s03_t.jpg",
+   "w": 1569,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/pro1/s04.jpg",
+   "thumb": "assets/p/pro1/s04_t.jpg",
+   "w": 1569,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/pro1/s05.jpg",
+   "thumb": "assets/p/pro1/s05_t.jpg",
+   "w": 1569,
+   "h": 2200
   }
  ]
 };

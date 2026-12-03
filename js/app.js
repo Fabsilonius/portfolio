@@ -278,22 +278,62 @@
     const card = h("article", { class: "gcard overview" + (p.type === "about" ? " about" : "") },
       h("div", { class: "mono chipline" }, h("span", { class: "chip acc" }, t("overviewCard")), h("span", {}, (c ? L(c) : t("about")).toUpperCase())),
       h("h2", {}, p.title),
-      h("p", { class: "sub" }, L(p.sub)),
+      p.sub ? h("p", { class: "sub" }, L(p.sub)) : null,
       richText(L(p.text)),
-      p.type === "about" ? [
-        h("h3", { class: "mono" }, t("stations")),
-        h("ol", { class: "stations" }, p.stations.map(s => h("li", {}, h("span", { class: "mono" }, s.when), h("span", {}, L(s))))),
-        h("h3", { class: "mono" }, t("languages")),
-        h("p", {}, L(p.languages))
-      ] : h("div", { class: "meta" },
+      p.type === "about" ? h("p", { class: "mono based" }, "Based in Hamburg",
+        h("span", {}, "·"), h("a", { href: "#", onclick: e => e.preventDefault() }, "LinkedIn ↗"),
+        h("span", {}, "·"), h("a", { href: `mailto:${SITE.contact.mail}` }, "E-Mail"))
+      : h("div", { class: "meta" },
         metaRow(t("year"), p.year), metaRow(t("place"), p.place), metaRow(t("format"), L(p.format)), metaRow(t("team"), p.team)),
       cta.length ? h("div", { class: "cta" }, cta) : null,
-      h("figure", { class: "mini" }, mini));
-    requestAnimationFrame(() => new window.City(mini, { static: true, project: p }));
+      p.type === "about" ? null : h("figure", { class: "mini" }, mini));
+    if (p.type !== "about") requestAnimationFrame(() => new window.City(mini, { static: true, project: p }));
     return card;
   }
 
+  // Über mich: Foto mit Titel, der zur Quelle verlinkt
+  function photoCard(p, a, i) {
+    const ph = (p.photos || [])[i];
+    return h("figure", { class: "gcard img photo" },
+      h("button", { onclick: () => lightbox(p, i) }, h("img", { src: a.thumb, "data-full": a.src, alt: ph ? L(ph) : "", loading: "lazy" })),
+      ph ? h("figcaption", {}, ph.url ? h("a", { href: ph.url, target: "_blank", rel: "noopener" }, L(ph), " ↗") : L(ph)) : null);
+  }
+
+  // Text erscheint, als würde er schnell getippt; Platz ist von Anfang an reserviert
+  function typeIn(root) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const nodes = [];
+    root.querySelectorAll("p.text").forEach(par => {
+      const w = document.createTreeWalker(par, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) if (n.data.length) nodes.push(n);
+    });
+    const parts = nodes.map(n => {
+      const rest = h("span", { class: "untyped" }, n.data);
+      const full = n.data; n.data = ""; n.after(rest);
+      return { n, rest, full };
+    });
+    const caret = h("span", { class: "caret" });
+    const total = parts.reduce((a, x) => a + x.full.length, 0);
+    const dur = Math.min(3200, total * 1.6), t0 = performance.now();
+    let k = 0, done = 0;
+    const step = now => {
+      if (!root.isConnected) return;
+      let n = Math.min(total, Math.round((now - t0) / dur * total));
+      while (k < parts.length) {
+        const x = parts[k], m = Math.min(x.full.length, n - done);
+        x.n.data = x.full.slice(0, m); x.rest.textContent = x.full.slice(m);
+        x.rest.before(caret);
+        if (m < x.full.length) break;
+        x.rest.remove(); done += x.full.length; k++;
+      }
+      if (k < parts.length) requestAnimationFrame(step);
+      else setTimeout(() => caret.remove(), 900);
+    };
+    requestAnimationFrame(step);
+  }
+
   function imageCard(p, a, i) {
+    if (p.type === "about") return photoCard(p, a, i);
     const isPage = p.type === "pdf";
     const label = isPage ? `${i + 1} / ${imgs(p).length}` : (p.type === "about" ? "" : p.title);
     return h("button", { class: "gcard img", style: `aspect-ratio:${a.w}/${a.h}`, onclick: () => lightbox(p, i) },
@@ -346,6 +386,7 @@
     } else im.forEach((a, i) => gallery.append(imageCard(p, a, i)));
     for (let i = 0; i < (p.placeholders || 0); i++) gallery.append(placeholderCard(i));
     layer.hidden = false;
+    if (p.type === "about") typeIn(gallery.firstChild);
     document.body.classList.add("in-project");
     layer.scrollTop = 0;
     document.title = p.type === "about" ? `${t("about")} – ${SITE.name}` : `${p.title} – ${SITE.name}`;
@@ -369,7 +410,8 @@
     const { p, i, im } = lbState;
     const a = im[i];
     $("#lb-img").src = a.src;
-    $("#lb-cap").textContent = `${p.title} · ${i + 1}/${im.length}` + (p.type === "pdf" ? ` · ${t("pagePreview")} – ${t("onRequest")}` : "");
+    const ph = p.type === "about" && (p.photos || [])[i];
+    $("#lb-cap").textContent = (ph ? L(ph) : p.title) + ` · ${i + 1}/${im.length}` + (p.type === "pdf" ? ` · ${t("pagePreview")} – ${t("onRequest")}` : "");
   }
   const lbMove = d => { if (!lbState) return; lbState.i = (lbState.i + d + lbState.im.length) % lbState.im.length; showLb(); };
   $("#lb-prev").onclick = () => lbMove(-1);

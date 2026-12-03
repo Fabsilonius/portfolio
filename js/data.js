@@ -260,7 +260,6 @@ window.PROJECTS = [
   // text: Absätze, Links als [Text](URL)
   { id: "about", cat: "about", type: "about",
     title: "Fabian Schlag",
-    sub: { de: "Stadtplaner und Kulturwissenschaftler, Hamburg", en: "Urban planner and cultural scientist, Hamburg" },
     year: "", place: "Hamburg-Wilhelmsburg",
     text: {
       de: [
@@ -270,7 +269,7 @@ window.PROJECTS = [
         "Nebenbei war ich in der [Fachbibliothek der Universität](https://www.hcu-hamburg.de/bibliothek) und später bei der Stadtkommunikationsagentur [Superurban](https://superurban.de/) in der partizipativen Planung bis 2022 tätig.",
         "Danach führte mich mein Weg bis 2024 in die Selbstständigkeit. Gemeinsam mit [Barbara Bulc](http://gd-impact.org/our_team/barbara-bulc/) im [SDG Colab](https://sdg-colab.org/) und in Zusammenarbeit mit der [Fondation Botnar](https://fondationbotnar.org/) habe ich Projekte mit jungen Communities in [Cluj-Napoca](https://ourcluj.city/) und [Tanga](https://www.tangayetu.or.tz/) unterstützt.",
         "Dann zog es mich zu dem, was in meinem Werkzeugkasten noch fehlte. Im [Master Stadtplanung](https://www.th-luebeck.de/alt-hochschule/fachbereich-bauwesen/studiengaenge/stadtplanung-msc/uebersicht/) an der TH Lübeck kamen Gestalten und Entwerfen, Geoinformatik und quantitative Raumanalysen hinzu. Parallel habe ich bei der [IBA Hamburg](https://www.iba-hamburg.de/de/) an der Entwicklung von Quartieren mitgearbeitet. In meiner Masterthesis habe ich mich schließlich der Kartierung von Gründächern mit GeoAI gewidmet und dafür den Blick von oben gewagt. Damit beendete ich das Studium 2026.",
-        "Heute bringe ich beides zusammen: genau hinschauen und mutig gestalten. Mit Gespür für Menschen und Blick für Daten, mit qualitativen wie quantitativen Methoden."
+        "Heute bringe ich beides zusammen: genau hinschauen und mutig gestalten."
       ],
       en: [
         "I’m Fabian Schlag. What moves me is how people live together in cities – and how spaces come about in which that works well.",
@@ -279,20 +278,20 @@ window.PROJECTS = [
         "Alongside my studies I worked at the [university library](https://www.hcu-hamburg.de/bibliothek) and later in participatory planning at the urban communication agency [Superurban](https://superurban.de/) until 2022.",
         "From there my path led me into freelance work until 2024. Together with [Barbara Bulc](http://gd-impact.org/our_team/barbara-bulc/) at [SDG Colab](https://sdg-colab.org/) and in cooperation with [Fondation Botnar](https://fondationbotnar.org/), I supported projects with young communities in [Cluj-Napoca](https://ourcluj.city/) and [Tanga](https://www.tangayetu.or.tz/).",
         "Then I was drawn to what was still missing from my toolbox. The [master’s in Urban Planning](https://www.th-luebeck.de/alt-hochschule/fachbereich-bauwesen/studiengaenge/stadtplanung-msc/uebersicht/) at TH Lübeck added design, geoinformatics and quantitative spatial analysis. In parallel I worked on neighbourhood development at [IBA Hamburg](https://www.iba-hamburg.de/de/). In my master’s thesis I turned to mapping green roofs with GeoAI – daring to take the view from above. I completed my studies with it in 2026.",
-        "Today I bring both together: looking closely and designing boldly. With a feel for people and an eye for data, with qualitative as well as quantitative methods."
+        "Today I bring both together: looking closely and designing boldly."
       ]
     },
-    stations: [
-      { when: "[Jahr]", de: "Abitur, Waldorfschule Krefeld", en: "Abitur, Waldorfschule Krefeld" },
-      { when: "–2022", de: "Fachbibliothek HCU · Superurban, partizipative Planung", en: "HCU library · Superurban, participatory planning" },
-      { when: "2022", de: "B.A. Kultur der Metropole, HafenCity Universität Hamburg", en: "B.A. Metropolitan Culture, HafenCity University Hamburg" },
-      { when: "2022–24", de: "Selbstständig · SDG Colab, Fondation Botnar · Cluj-Napoca, Tanga", en: "Freelance · SDG Colab, Fondation Botnar · Cluj-Napoca, Tanga" },
-      { when: "[Jahr]", de: "100 Tage im Kloster Plum Village, Frankreich", en: "100 days at Plum Village monastery, France" },
-      { when: "2024–26", de: "M.Sc. Stadtplanung, TH Lübeck · parallel IBA Hamburg", en: "M.Sc. Urban Planning, TH Lübeck · alongside IBA Hamburg" }
+    // Fotos aus Portfolio/Photos/Auswahl, in derselben Reihenfolge (1–4)
+    photos: [
+      { de: "Werkstudent bei der IBA Hamburg – Quartiersentwicklung Wilhelmsburg",
+        en: "Working student at IBA Hamburg – neighbourhood development in Wilhelmsburg",
+        url: "https://www.iba-hamburg.de/de/projekte/projektgebiete" },
+      { de: "Cluj Youth Event 2024", en: "Cluj Youth Event 2024",
+        url: "https://imipasadecluj.ro/cluj-youth-event-2024-rezultate-si-rezolutii-pentru-o-comunitate-mai-puternica/" },
+      { de: "Fondation Botnar – OurCities-Treffen in Tansania 2024", en: "Fondation Botnar – OurCities meeting in Tanzania 2024",
+        url: "https://fondationbotnar.org/programmes/ourcity/" },
+      { de: "Futures of Communities 2023", en: "Futures of Communities 2023",
+        url: "https://www.clubofrome.at/what-future-do-we-see-for-our-communities/" }
     ],
-    languages: {
-      de: "Deutsch · Chinesisch (Muttersprache) · Englisch (sehr gut) · Rumänisch (A1)",
-      en: "German · Chinese (native) · English (fluent) · Romanian (A1)"
-    },
     geo: {} }
 ];
