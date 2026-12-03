@@ -287,9 +287,8 @@
         h("p", {}, L(p.languages))
       ] : h("div", { class: "meta" },
         metaRow(t("year"), p.year), metaRow(t("place"), p.place), metaRow(t("format"), L(p.format)), metaRow(t("team"), p.team)),
-      p.tags ? h("div", { class: "tags" }, p.tags.map(x => h("span", { class: "chip" }, x))) : null,
       cta.length ? h("div", { class: "cta" }, cta) : null,
-      h("figure", { class: "mini" }, mini, h("figcaption", { class: "mono" }, p.place)));
+      h("figure", { class: "mini" }, mini));
     requestAnimationFrame(() => new window.City(mini, { static: true, project: p }));
     return card;
   }

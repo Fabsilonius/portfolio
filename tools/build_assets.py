@@ -26,8 +26,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "p")
 P = os.path.join(SRC, "Portfolio")
 
-BIG = 1200   # lange Kante der Vorschau
-THUMB = 520  # lange Kante der Card auf dem Canvas
+BIG = 2200   # lange Kante der Vollansicht (Lightbox)
+THUMB = 900  # lange Kante der Cards (Galerie + Canvas), scharf auch auf Retina
 
 # Schwärzungen auf Titelseiten (Adresse, Mail, Matrikelnummer)
 REDACT = {
@@ -55,10 +55,10 @@ def save(img, pid, name):
     img = img.convert("RGB")
     big = img.copy()
     big.thumbnail((BIG, BIG), Image.LANCZOS)
-    big.save(os.path.join(d, name + ".jpg"), "JPEG", quality=74, optimize=True, progressive=True)
+    big.save(os.path.join(d, name + ".jpg"), "JPEG", quality=80, optimize=True, progressive=True)
     th = img.copy()
     th.thumbnail((THUMB, THUMB), Image.LANCZOS)
-    th.save(os.path.join(d, name + "_t.jpg"), "JPEG", quality=70, optimize=True, progressive=True)
+    th.save(os.path.join(d, name + "_t.jpg"), "JPEG", quality=78, optimize=True, progressive=True)
     manifest.setdefault(pid, []).append({"src": f"assets/p/{pid}/{name}.jpg",
                                          "thumb": f"assets/p/{pid}/{name}_t.jpg",
                                          "w": big.width, "h": big.height})
@@ -69,7 +69,7 @@ def blank(img):
     return s.mean[0] > 246 and s.stddev[0] < 12
 
 
-def render(page, long_edge=BIG * 1.6, redact=None):
+def render(page, long_edge=BIG * 1.25, redact=None):
     if redact:
         for term in redact:
             for r in page.search_for(term):
@@ -162,10 +162,17 @@ pdf_pages("anima", f"{P}/Anima Urbis/Kopie von InterSpecies_InterSpacespdf.pdf",
           pages=[0, 2, 4, 6, 8, 12], n=6)
 
 # Über mich
+# Gibt es „Photos/Auswahl“, nur diese Fotos in der Reihenfolge ihrer Nummern (1, 2, …)
+photos = f"{P}/Photos"
+if os.path.isdir(f"{photos}/Auswahl"):
+    photos = f"{photos}/Auswahl"
+num = lambda f: (int(os.path.splitext(f)[0]) if os.path.splitext(f)[0].isdigit() else 10 ** 6, f)
 seen = set()
 k = 0
-for f in ([] if skip("about") else sorted(os.listdir(f"{P}/Photos"))):
-    fp = f"{P}/Photos/{f}"
+for f in ([] if skip("about") else sorted(os.listdir(photos), key=num)):
+    fp = f"{photos}/{f}"
+    if os.path.isdir(fp) or f.startswith("."):
+        continue
     h = hashlib.md5(open(fp, "rb").read()).hexdigest()
     if h in seen:
         continue

@@ -47,10 +47,12 @@
     if (!p || !p.geo || !HH) return null;
     if (focusCache.has(p.id)) return focusCache.get(p.id);
     const g = p.geo, A = HH.areas;
-    // punktartige Orte (unter 120 m) nur als X, nicht als Fläche
+    // pins: Orte nur als Pin markieren; sehr kleine Flächen (unter 120 m) ebenfalls
     const isPoint = a => Math.max(a.bbox[2] - a.bbox[0], a.bbox[3] - a.bbox[1]) < 120;
-    const sel = (g.areas || []).filter(k => A[k]).map(k => A[k]);
-    const solid = sel.filter(a => !isPoint(a)), points = sel.filter(isPoint);
+    const pick = ks => (ks || []).filter(k => A[k]).map(k => A[k]);
+    const areas = pick(g.areas), pins = pick(g.pins);
+    const sel = areas.concat(pins);
+    const solid = areas.filter(a => !isPoint(a)), points = pins.concat(areas.filter(isPoint));
     const dashed = (g.dashed || []).filter(k => A[k]).map(k => A[k]);
     const far = (g.far || []).map(k => (window.FAR || {})[k]).filter(Boolean);
     const all = sel.concat(dashed);
@@ -185,23 +187,24 @@
       }
     }
 
+    // kleiner roter Kartenpin, Spitze auf dem Ort
     drawPins(ctx, f) {
       const u = this.u;
       for (const s of f.points.concat(f.solid)) {
         const [x0, y0, x1, y1] = s.bbox;
         if (!f.points.includes(s) && (x1 - x0) * this.cam.k > 18 * u) continue;
         const cx = this.sx((x0 + x1) / 2), cy = this.sy((y0 + y1) / 2);
-        // kleine Orte als X
-        const r = 9 * u;
-        ctx.lineCap = "round";
-        for (const [w, c] of [[5 * u, "#fff"], [2.6 * u, ACC]]) {
-          ctx.strokeStyle = c; ctx.lineWidth = w;
-          ctx.beginPath();
-          ctx.moveTo(cx - r, cy - r); ctx.lineTo(cx + r, cy + r);
-          ctx.moveTo(cx + r, cy - r); ctx.lineTo(cx - r, cy + r);
-          ctx.stroke();
-        }
-        ctx.lineCap = "butt";
+        const r = 7 * u, hy = cy - 2.6 * r;            // Kopf über der Spitze
+        ctx.fillStyle = "rgba(0,0,0,.18)";
+        ctx.beginPath(); ctx.ellipse(cx, cy, r * 0.55, r * 0.22, 0, 0, 7); ctx.fill();
+        const a = Math.acos(r / (cy - hy));             // Tangenten von der Spitze an den Kopf
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, hy, r, Math.PI / 2 + a, Math.PI / 2 - a + 2 * Math.PI, false);
+        ctx.closePath();
+        ctx.fillStyle = ACC; ctx.fill();
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.2 * u; ctx.stroke();
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, hy, r * 0.38, 0, 7); ctx.fill();
       }
     }
 

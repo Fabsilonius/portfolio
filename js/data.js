@@ -6,6 +6,7 @@
 //       "about" → Über mich (nicht im Kreis, über die Kopfzeile)
 // geo: was im Hamburg-Modell aufleuchtet
 //   areas  → Flächen (ort1–ort6 aus tools/geo/orte.geojson, elbinsel, reiherstieg)
+//   pins   → nur ein roter Pin auf dem Ort (z. B. Badestellen, reiherstieg)
 //   dashed → nur gestrichelte Umrisslinie (z. B. hamburg = Stadtgrenze)
 //   far    → Orte außerhalb Hamburgs (siehe FAR unten): Pfeil vom Stadtrand
 
@@ -76,7 +77,7 @@ window.PROJECTS = [
       en: "Hamburg has 16 official bathing spots. What if there were 1000? A utopia between policy, water quality and health – with an assessment matrix, focus areas and visions. [Your role]"
     },
     tags: ["Konzept", "Utopie", "Blaue Infrastruktur"],
-    geo: { areas: ["ort2", "ort3", "ort4"] } },
+    geo: { pins: ["ort2", "ort3", "ort4"] } },
 
   // ── Stadt entwickeln ────────────────────────────────────────────
   { id: "pro2", cat: "entwickeln", type: "pdf",
@@ -213,7 +214,7 @@ window.PROJECTS = [
     tags: ["Experimentell"],
     links: [{ label: { de: "Ansehen", en: "View" }, url: "", placeholder: true }],
     placeholders: 2,
-    geo: { areas: ["reiherstieg"] } },
+    geo: { pins: ["reiherstieg"] } },
 
   // ── Stadt teilen ────────────────────────────────────────────────
   { id: "wellbeing", cat: "teilen", type: "app",
