@@ -5,7 +5,7 @@
 //       "thesis"→ Titelseite mit versetzt darunterliegenden Seiten, nur auf Anfrage
 //       "about" → Über mich (nicht im Kreis, über die Kopfzeile)
 // geo: was im Hamburg-Modell aufleuchtet
-//   areas  → Flächen (ort1–ort6 aus tools/geo/orte.geojson, elbinsel, wilhelmsburg)
+//   areas  → Flächen (ort1–ort6 aus tools/geo/orte.geojson, elbinsel, reiherstieg)
 //   dashed → nur gestrichelte Umrisslinie (z. B. hamburg = Stadtgrenze)
 //   far    → Orte außerhalb Hamburgs (siehe FAR unten): Pfeil vom Stadtrand
 
@@ -206,14 +206,14 @@ window.PROJECTS = [
   { id: "lukas-alesa", cat: "sehen", type: "app",
     title: "[Projekt mit Lukas und Alesa]",
     sub: { de: "[Untertitel]", en: "[Subtitle]" },
-    year: "[Jahr]", place: "[Ort]",
+    year: "[Jahr]", place: "Wilhelmsburg · Reiherstiegviertel",
     format: { de: "Experiment · GIF / Anwendung", en: "Experiment · GIF / application" },
     team: "Lukas […], Alesa […], Fabian Schlag",
     text: { de: "[Kurztext zur Abgabe.]", en: "[Short text about the project.]" },
     tags: ["Experimentell"],
     links: [{ label: { de: "Ansehen", en: "View" }, url: "", placeholder: true }],
     placeholders: 2,
-    geo: { areas: ["wilhelmsburg"] } },
+    geo: { areas: ["reiherstieg"] } },
 
   // ── Stadt teilen ────────────────────────────────────────────────
   { id: "wellbeing", cat: "teilen", type: "app",

@@ -34,7 +34,12 @@ a { color: inherit; }
 
 .center { width: 2100px; height: 1400px; display: flex; align-items: center; justify-content: center; }
 .center { position: relative; }
-.city-cv { width: 2100px; height: 1400px; }
+.city-cv { width: 2100px; height: 1400px;
+  /* weiche Ränder, damit beim Hineinzoomen kein hartes Rechteck entsteht */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect; }
 .center .credit { position: absolute; right: 10px; bottom: 4px; font-size: 11px; color: var(--mute); opacity: .7; }
 
 .cluster { display: flex; flex-direction: column; align-items: flex-start; }

@@ -72,6 +72,7 @@
     viewport.style.backgroundSize = `${fine}px ${fine}px, ${fine}px ${fine}px, ${g * 5}px ${g * 5}px, ${g * 5}px ${g * 5}px`;
     viewport.style.backgroundPosition = `${view.x}px ${view.y}px`;
     document.body.classList.toggle("zoomed-out", view.s < 0.42);
+    city && city.setShown && city.setShown(view.s);
     drawNav();
   }
 
