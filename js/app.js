@@ -15,7 +15,7 @@
   };
 
   const ASSETS = window.ASSETS || {};
-  const CATS = window.CATEGORIES, PROJECTS = window.PROJECTS, SITE = window.SITE;
+  const CATS = window.CATEGORIES, PROJECTS = window.PROJECTS, SITE = window.SITE, COLLAB = window.COLLAB;
   let lang = localStorage.getItem("lang") || ((navigator.language || "de").startsWith("de") ? "de" : "en");
 
   const UI = {
@@ -276,7 +276,7 @@
       ? h("a", { class: "btn" + (p.type === "app" ? " solid" : ""), href: l.url, target: "_blank", rel: "noopener" }, L(l.label), " ↗")
       : h("span", { class: "btn ghost" }, L(l.label), " · ", t("linkMissing"))));
     const card = h("article", { class: "gcard overview" + (p.type === "about" ? " about" : "") },
-      h("div", { class: "mono chipline" }, h("span", { class: "chip acc" }, t("overviewCard")), h("span", {}, (c ? L(c) : t("about")).toUpperCase())),
+      h("div", { class: "mono chipline" }, h("span", { class: "chip acc" }, t("overviewCard")), h("span", {}, (c ? L(c) : p.cat === "mitgewirkt" ? L(COLLAB.title) : t("about")).toUpperCase())),
       h("h2", {}, p.title),
       p.sub ? h("p", { class: "sub" }, L(p.sub)) : null,
       richText(L(p.text)),
@@ -356,6 +356,21 @@
       h("footer", {}, h("span", {}, t("animation")), h("span", { class: "mono" }, p.animCredit || "Loop")));
   }
 
+  // Über mich: Block „Mitgewirkt“ mit kompakten Karten
+  function collabBlock() {
+    return h("section", { class: "collab" },
+      h("div", { class: "collab-head" },
+        h("h3", {}, L(COLLAB.title)), h("span", { class: "mono" }, L(COLLAB.sub))),
+      h("p", {}, L(COLLAB.lede)),
+      h("div", { class: "collab-grid" }, projectsOf("mitgewirkt").map(p => {
+        const a = imgs(p)[0];
+        return h("a", { class: "collab-card", href: `#/p/${p.id}` },
+          a ? h("img", { src: a.thumb, alt: "", loading: "lazy" }) : h("div", { class: "ph" }),
+          h("div", { class: "t" }, p.title),
+          h("div", { class: "mono m" }, [L(p.sub), p.year].filter(x => x && !/^\[/.test(x)).join(" · ")));
+      })));
+  }
+
   function thesisCard(p) {
     const im = imgs(p);
     return h("div", { class: "gcard thesis-stack" },
@@ -389,7 +404,8 @@
     crumbs.innerHTML = "";
     crumbs.append(...[
       h("a", { href: "#/", onclick: e => { e.preventDefault(); go("#/"); } }, t("overview")), h("span", {}, "/"),
-      ...(c ? [h("a", { href: "#/", onclick: e => { e.preventDefault(); go("#/"); setTimeout(() => zoomToCluster(p.cat), 50); } }, L(c)), h("span", {}, "/")] : []),
+      ...(c ? [h("a", { href: "#/", onclick: e => { e.preventDefault(); go("#/"); setTimeout(() => zoomToCluster(p.cat), 50); } }, L(c)), h("span", {}, "/")]
+        : p.cat === "mitgewirkt" ? [h("a", { href: "#/p/about" }, t("about")), h("span", {}, "/")] : []),
       h("b", {}, p.type === "about" ? t("about") : p.title)]);
     gallery.innerHTML = "";
     gallery.append(overviewCard(p));
@@ -404,7 +420,7 @@
     });
     for (let i = 0; i < (p.placeholders || 0); i++) gallery.append(placeholderCard(i));
     layer.hidden = false;
-    if (p.type === "about") typeIn(gallery.firstChild);
+    if (p.type === "about") { gallery.append(collabBlock()); typeIn(gallery.firstChild); }
     document.body.classList.add("in-project");
     layer.scrollTop = 0;
     document.title = p.type === "about" ? `${t("about")} – ${SITE.name}` : `${p.title} – ${SITE.name}`;
@@ -450,6 +466,11 @@
           h("a", { href: `#/p/${p.id}`, onclick: () => { idx.hidden = true; } },
             h("span", {}, p.title), h("span", { class: "mono" }, [p.year, p.place].filter(Boolean).join(" · "))))))));
     });
+    list.append(h("section", {},
+      h("h3", {}, h("span", { class: "mono" }, "+"), L(COLLAB.title)),
+      h("ul", {}, projectsOf("mitgewirkt").map(p => h("li", {},
+        h("a", { href: `#/p/${p.id}`, onclick: () => { idx.hidden = true; } },
+          h("span", {}, p.title), h("span", { class: "mono" }, [p.year, p.place].filter(Boolean).join(" · "))))))));
   }
 
   // Kontakt

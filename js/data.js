@@ -37,11 +37,19 @@ window.CATEGORIES = [
     lede: { de: "Abschlussarbeiten: Ethnographie und GeoAI.", en: "Theses: ethnography and GeoAI." } },
   { id: "sehen", de: "Anders hinsehen", en: "Looking Differently",
     lede: { de: "Kulturelle und künstlerische Annäherungen an urbane Phänomene.", en: "Cultural and artistic approaches to urban phenomena." } },
-  { id: "teilen", de: "Stadt teilen", en: "Sharing the City",
-    lede: { de: "Beteiligung: Werkzeuge, mit denen Menschen mitreden.", en: "Participation: tools that give people a say." } },
   { id: "entwickeln", de: "Stadt entwickeln", en: "Developing the City",
     lede: { de: "Strategien und Maßnahmen für ganze Quartiere.", en: "Strategies and measures for entire neighbourhoods." } }
 ];
+
+// Mitgewirkt: Projekte aus der Zeit bei SDG Colab (nicht im Kreis, sondern als Block auf „Über mich“)
+window.COLLAB = {
+  title: { de: "Mitgewirkt", en: "Contributed" },
+  sub: { de: "SDG Colab & OurCluj · 2022–24", en: "SDG Colab & OurCluj · 2022–24" },
+  lede: {
+    de: "Projekte aus meiner Zeit bei SDG Colab, die ich als Portfolio Guide koordiniert und mit umgesetzt habe. Idee und Konzept stammen von den Teams, mit denen ich gearbeitet habe.",
+    en: "Projects from my time at SDG Colab that I coordinated and helped deliver as portfolio guide. The ideas and concepts come from the teams I worked with."
+  }
+};
 
 // Orte außerhalb Hamburgs (Pfeil in echter Himmelsrichtung, Luftlinie ab Rathaus)
 window.FAR = {
@@ -232,8 +240,8 @@ window.PROJECTS = [
     anim: "assets/v/new-urban-order.mp4",
     geo: { pins: ["reiherstieg"] } },
 
-  // ── Stadt teilen ────────────────────────────────────────────────
-  { id: "wellbeing", cat: "teilen", type: "app",
+  // ── Mitgewirkt (SDG Colab, auf „Über mich“) ──────────────────────
+  { id: "wellbeing", cat: "mitgewirkt", type: "app",
     title: "Well-Being of Youth in Cluj",
     sub: { de: "System Map", en: "System map" },
     year: "2024", place: "Cluj-Napoca",
@@ -251,7 +259,7 @@ window.PROJECTS = [
     ],
     geo: { far: ["cluj"] } },
 
-  { id: "youthdata", cat: "teilen", type: "app",
+  { id: "youthdata", cat: "mitgewirkt", type: "app",
     title: "School of Possibilities",
     sub: { de: "Youth Data Collective", en: "Youth Data Collective" },
     year: "2023–24", place: "Cluj-Napoca",
@@ -266,7 +274,7 @@ window.PROJECTS = [
     links: [{ label: { de: "School of Possibilities", en: "School of Possibilities" }, url: "https://www.schoolofpossibilities.org/about" }],
     geo: { far: ["cluj"] } },
 
-  { id: "ourcluj-book", cat: "teilen", type: "app",
+  { id: "ourcluj-book", cat: "mitgewirkt", type: "app",
     title: "Imagining Futures, Sharing Power",
     sub: { de: "OurCluj Workbook", en: "OurCluj Workbook" },
     year: "[Jahr]", place: "Cluj-Napoca",

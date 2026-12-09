@@ -1,6 +1,6 @@
 # Portfolio Fabian Schlag
 
-Persönliche Website als „Infinite Canvas“: sieben Themenfelder im Kreis um einen
+Persönliche Website als „Infinite Canvas“: sechs Themenfelder im Kreis um einen
 Schwarzplan Hamburgs. Statisch, ohne Build-Schritt, für GitHub Pages.
 
 - `index.html`, `css/style.css`
