@@ -27,7 +27,7 @@
       images: n => n === 1 ? "1 Bild" : `${n} Bilder`,
       overviewCard: "Überblick",
       onRequest: "Volltext auf Anfrage", request: "Vollzugriff anfragen",
-      pagePreview: "Seitenvorschau", animation: "Animation", page: "Seite", open: "öffnen",
+      pagePreview: "Seitenvorschau", animation: "Animation", role: "Rolle", page: "Seite", open: "öffnen",
       placeholder: "Platzhalter · Material folgt", linkMissing: "Link folgt",
       app: "Anwendung", back: "Zurück", team: "Team", place: "Ort", format: "Format", year: "Jahr",
       stations: "Stationen", languages: "Sprachen",
@@ -44,7 +44,7 @@
       images: n => n === 1 ? "1 image" : `${n} images`,
       overviewCard: "Overview",
       onRequest: "Full text on request", request: "Request full access",
-      pagePreview: "Page preview", animation: "Animation", page: "Page", open: "open",
+      pagePreview: "Page preview", animation: "Animation", role: "Role", page: "Page", open: "open",
       placeholder: "Placeholder · material to follow", linkMissing: "Link to follow",
       app: "Application", back: "Back", team: "Team", place: "Place", format: "Format", year: "Year",
       stations: "Stations", languages: "Languages",
@@ -284,7 +284,7 @@
         h("span", {}, "·"), h("a", { href: "#", onclick: e => e.preventDefault() }, "LinkedIn ↗"),
         h("span", {}, "·"), h("a", { href: `mailto:${SITE.contact.mail}` }, "E-Mail"))
       : h("div", { class: "meta" },
-        metaRow(t("year"), p.year), metaRow(t("place"), p.place), metaRow(t("format"), L(p.format)), metaRow(t("team"), p.team)),
+        metaRow(t("year"), p.year), metaRow(t("place"), p.place), metaRow(t("format"), L(p.format)), metaRow(t("team"), p.team), metaRow(t("role"), L(p.role))),
       cta.length ? h("div", { class: "cta" }, cta) : null,
       p.type === "about" ? null : h("figure", { class: "mini" + (p.geo?.locator ? " world" : "") }, mini));
     // Orte in Südamerika: kleine Weltkarte statt Hamburger Schwarzplan

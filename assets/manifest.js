@@ -415,5 +415,29 @@ window.ASSETS = {
    "w": 2200,
    "h": 990
   }
+ ],
+ "ourcluj-book": [
+  {
+   "src": "assets/p/ourcluj-book/vorschau.jpg",
+   "thumb": "assets/p/ourcluj-book/vorschau_t.jpg",
+   "w": 1651,
+   "h": 2200
+  }
+ ],
+ "youthdata": [
+  {
+   "src": "assets/p/youthdata/vorschau.jpg",
+   "thumb": "assets/p/youthdata/vorschau_t.jpg",
+   "w": 1340,
+   "h": 720
+  }
+ ],
+ "wellbeing": [
+  {
+   "src": "assets/p/wellbeing/vorschau.jpg",
+   "thumb": "assets/p/wellbeing/vorschau_t.jpg",
+   "w": 2160,
+   "h": 2160
+  }
  ]
 };

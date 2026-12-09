@@ -236,12 +236,13 @@ window.PROJECTS = [
   { id: "wellbeing", cat: "teilen", type: "app",
     title: "Well-Being of Youth in Cluj",
     sub: { de: "System Map", en: "System map" },
-    year: "[Jahr]", place: "Cluj-Napoca",
+    year: "2024", place: "Cluj-Napoca",
     format: { de: "Interaktive System Map (Kumu)", en: "Interactive system map (Kumu)" },
-    team: "SDG CoLab · OurCluj · [Rolle]",
+    team: "SDG Colab, System Mapping Academy, OurCluj, 40 lokale Akteur*innen",
+    role: { de: "Portfolio Guide – Projektkoordination und Umsetzung", en: "Portfolio guide – project coordination and delivery" },
     text: {
-      de: "Was beeinflusst das Wohlbefinden junger Menschen in Cluj? Eine gemeinsam erarbeitete Karte der Zusammenhänge. [Deine Rolle]",
-      en: "What shapes the well-being of young people in Cluj? A map of connections, built together. [Your role]"
+      de: "Was prägt das Wohlbefinden junger Menschen in Cluj-Napoca? Die erste interaktive System Map dazu entstand über rund acht Monate gemeinsam mit der Stadtgesellschaft – unter anderem in einem Workshop mit über 40 Teilnehmenden aus Verwaltung, Wirtschaft, Zivilgesellschaft und Wissenschaft. Ihre Kernaussage: Wohlbefinden ist relational. Es kommt weniger auf einzelne Stellschrauben an als auf die Verbindungen zwischen ihnen.",
+      en: "What shapes the well-being of young people in Cluj-Napoca? The first interactive system map on the question was built over about eight months together with the city – including a workshop with more than 40 participants from public administration, business, civil society and academia. Its core message: well-being is relational. What matters is less the individual levers than the connections between them."
     },
     tags: ["Systems Thinking", "Jugendbeteiligung"],
     links: [
@@ -251,14 +252,18 @@ window.PROJECTS = [
     geo: { far: ["cluj"] } },
 
   { id: "youthdata", cat: "teilen", type: "app",
-    title: "Youth Data Collective",
-    sub: { de: "Daten von und mit Jugendlichen", en: "Data by and with young people" },
-    year: "[Jahr]", place: "Cluj-Napoca",
-    format: { de: "Beteiligungsformat", en: "Participatory format" },
-    team: "OurCluj · [Rolle]",
-    text: { de: "[Kurztext: Was ist das Youth Data Collective, was war deine Aufgabe?]", en: "[Short text: what is the Youth Data Collective, what was your role?]" },
+    title: "School of Possibilities",
+    sub: { de: "Youth Data Collective", en: "Youth Data Collective" },
+    year: "2023–24", place: "Cluj-Napoca",
+    format: { de: "Initiative", en: "Initiative" },
+    team: "Barbara Bulc, Eric Gordon, Anca D. Goron, Radhakrishnan T R, Fabian Schlag, Tibor Remškar · mit Daria Ciufudean, Andrei Cimpan, Codrin Lenghel, Cristian Albu (Schüler*innenrat Cluj)",
+    role: { de: "Portfolio Guide – Projektkoordination und Umsetzung", en: "Portfolio guide – project coordination and delivery" },
+    text: {
+      de: "Eine spielerische Schnittstelle, über die Schüler*innen Entscheidungsträger*innen konkretes Feedback zur Bildungsreform in Rumänien geben – statt nur symbolisch beteiligt zu werden. Entwickelt vom Youth Data Collective, einer internationalen Gruppe aus Forschung, Technik, Gestaltung und Jugendaktivismus, die Daten für das Wohlbefinden junger Menschen nutzt. Hervorgegangen aus OurCluj, getragen von SDG Colab, gefördert von der Fondation Botnar.",
+      en: "A playful interface through which students give decision-makers concrete feedback on education reform in Romania – instead of being involved only symbolically. Developed by the Youth Data Collective, an international group of researchers, technologists, designers and youth activists using data for young people’s well-being. Grown out of OurCluj, stewarded by SDG Colab, funded by Fondation Botnar."
+    },
     tags: ["Data Literacy", "Partizipation"],
-    links: [{ label: { de: "Auf OurCluj", en: "On OurCluj" }, url: "https://ourcluj.city/system-map/" }],
+    links: [{ label: { de: "School of Possibilities", en: "School of Possibilities" }, url: "https://www.schoolofpossibilities.org/about" }],
     geo: { far: ["cluj"] } },
 
   { id: "ourcluj-book", cat: "teilen", type: "app",
@@ -266,8 +271,12 @@ window.PROJECTS = [
     sub: { de: "OurCluj Workbook", en: "OurCluj Workbook" },
     year: "[Jahr]", place: "Cluj-Napoca",
     format: { de: "Publikation (Issuu)", en: "Publication (Issuu)" },
-    team: "OurCluj · [Rolle]",
-    text: { de: "[Kurztext zum Workbook.]", en: "[Short text about the workbook.]" },
+    team: "OurCluj · SDG Colab",
+    role: { de: "Portfolio Guide – Projektkoordination und Umsetzung", en: "Portfolio guide – project coordination and delivery" },
+    text: {
+      de: "OurCluj ist ein auf zehn Jahre angelegtes Reallabor in Cluj-Napoca, das das Wohlbefinden junger Menschen ins Zentrum der Stadtentwicklung stellt – mit Vertrauen und Fürsorge vor reinem Wachstum. Das Workbook entstand zur Halbzeit, im fünften Jahr: Es zieht Bilanz und lädt Verwaltung, Aktivist*innen, Kunstschaffende, Bildung, Unternehmen und Stiftungen ein, die Zukunft von OurCluj gemeinsam zu gestalten, mit geteilter Macht. Zugleich gibt es Erfahrungen an andere Städte der OurCity-Initiative weiter.",
+      en: "OurCluj is a ten-year living lab in Cluj-Napoca that puts young people’s well-being at the centre of urban development – trust and care before growth alone. The workbook was made at the halfway point, in year five: it takes stock and invites public sector leaders, activists, artists, educators, entrepreneurs and philanthropists to shape the future of OurCluj together, with power shared. It also passes the lessons on to other cities in the OurCity initiative."
+    },
     tags: ["Workbook", "Co-Creation"],
     links: [{ label: { de: "Auf Issuu lesen", en: "Read on Issuu" }, url: "https://issuu.com/ourcluj/docs/ourcluj" }],
     geo: { far: ["cluj"] } },

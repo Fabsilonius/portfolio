@@ -186,6 +186,15 @@ atlas = os.path.expanduser("~/portfolio-gruendach-atlas/docs/img/atlas.png")
 if os.path.exists(atlas) and not skip("wga"):
     save(Image.open(atlas), "wga", "atlas")
 
+# Stadt teilen: Vorschaubilder (Workbook-Illustration aus Drive; Website-Bilder in tools/thumbs)
+THUMBS = os.path.join(ROOT, "tools", "thumbs")
+for pid, src, crop in (("ourcluj-book", f"{P}/Stadt Teilen/Imagining_futures_Thumbnail.jpg", None),
+                       ("youthdata", f"{THUMBS}/school-of-possibilities.webp", (330, 110, 1670, 830)),
+                       ("wellbeing", f"{THUMBS}/ourcluj-systemmap.jpg", None)):
+    if os.path.exists(src) and not skip(pid):
+        im = Image.open(src).convert("RGB")
+        save(im.crop(crop) if crop else im, pid, "vorschau")
+
 # Anders sehen: New Urban Order (Plakat; die Animation liegt fest in assets/v/)
 pdf_pages("new-urban-order", f"{P}/Sonstiges/NUO_Displaceability_Josef_Albers - Lukas Barnes, Fabian Schlag.pdf",
           pages=[0], n=1, prefix="plakat")
