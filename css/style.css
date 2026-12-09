@@ -214,4 +214,4 @@ a.gcard:hover, button.gcard:hover { transform: translateY(-3px); box-shadow: 0 1
 /* Weltkarte (Orte außerhalb Europas) und Animation */
 .mini.world .mini-city { height: 240px; }
 .gcard.img.video { margin: 0; }
-.gcard.img.video video { width: 100%; display: block; background: #f4f4f2; }
+.gcard.img.video video, .gcard.img.video img { width: 100%; display: block; background: #f4f4f2; }

@@ -192,14 +192,16 @@ window.PROJECTS = [
     title: "Antistyle",
     sub: { de: "Graffiti als Subkultur – Fotostrecke, Modell, Plakat", en: "Graffiti as subculture – photo series, model, poster" },
     year: "2025/26", place: "Hamburg",
-    format: { de: "Seminar Subkulturen · Plakat A1 + Broschüre", en: "Subcultures seminar · A1 poster + brochure" },
+    format: { de: "Seminar Subkulturen · Plakat A1 + Broschüre + Animation", en: "Subcultures seminar · A1 poster + brochure + animation" },
     team: "Fabian Schlag · TH Lübeck",
     text: {
-      de: "Antistyle entstand im New York der 1980er als bewusst grober Gegenentwurf zur perfektionierten Graffiti-Szene. Fotografierte Wände werden auf ein LoD3-Modell gelegt und im Plakat zusammengeführt. [LoD3-Modell ergänzen]",
-      en: "Antistyle emerged in 1980s New York as a deliberately crude answer to an increasingly polished graffiti scene. Photographed walls are mapped onto an LoD3 model and brought together in a poster. [Add LoD3 model]"
+      de: "Graffiti ist eine der direktesten Formen, an der Gestaltung der Stadt teilzuhaben – und doch schenken wir dem, was direkt vor uns an den Wänden steht, kaum Aufmerksamkeit. Dabei erzählt Graffiti viel über eine Nachbarschaft: Es ist ein Gradmesser für Aktivismus und Auflehnung. Die Arbeit folgt dem Antistyle, einer bewusst groben Gegenbewegung zur perfektionierten Szene, durch Wilhelmsburg. Eine Kartierung wäre reizvoll und zugleich schwierig, denn Graffiti ist temporär und vergänglich. Die Animation setzt die Funde auf ein LoD2-Modell des Viertels und lässt sie im Plakat zusammenfließen.",
+      en: "Graffiti is one of the most direct ways of taking part in shaping the city – and yet we pay little attention to what is right in front of us on the walls. Graffiti says a lot about a neighbourhood: it is a gauge of activism and defiance. The project follows antistyle, a deliberately crude counter-movement to the polished scene, through Wilhelmsburg. Mapping it would be appealing and difficult at once, because graffiti is temporary and fleeting. The animation places the finds on an LoD2 model of the area and lets them flow together into the poster."
     },
-    tags: ["Graffiti", "Collage", "LoD3"],
-    placeholders: 1,
+    tags: ["Graffiti", "Collage", "LoD2"],
+    // Animation: tools/antistyle_anim.py (Graffitis auf echten Wänden, nicht an ihren Fundorten)
+    anim: "assets/v/antistyle.webp",
+    animCredit: "LoD2 © FHH, LGV · dl-de/by-2.0",
     geo: { dashed: ["ort6"] } },
 
   { id: "anima", cat: "sehen", type: "pdf",
@@ -227,7 +229,7 @@ window.PROJECTS = [
       en: "Who counts as replaceable in the new Wilhelmsburg? The poster reads social mix and displaceability through visibility, legitimacy, belonging and resistance – in housing allocation, shops and festivals in the Reiherstieg quarter. Josef Albers’ colour theory serves as its language: a colour never acts on its own, only in relation to its surroundings. The animation translates this into fields of colour that shift one another."
     },
     // Animation (Video statt GIF: kleiner und schärfer), liegt in assets/v/
-    video: "assets/v/new-urban-order.mp4",
+    anim: "assets/v/new-urban-order.mp4",
     geo: { pins: ["reiherstieg"] } },
 
   // ── Stadt teilen ────────────────────────────────────────────────

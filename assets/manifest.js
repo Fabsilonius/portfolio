@@ -86,50 +86,6 @@ window.ASSETS = {
    "h": 950
   }
  ],
- "antistyle": [
-  {
-   "src": "assets/p/antistyle/plakat00.jpg",
-   "thumb": "assets/p/antistyle/plakat00_t.jpg",
-   "w": 1554,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/antistyle/foto00.jpg",
-   "thumb": "assets/p/antistyle/foto00_t.jpg",
-   "w": 2200,
-   "h": 990
-  },
-  {
-   "src": "assets/p/antistyle/foto01.jpg",
-   "thumb": "assets/p/antistyle/foto01_t.jpg",
-   "w": 2200,
-   "h": 990
-  },
-  {
-   "src": "assets/p/antistyle/foto02.jpg",
-   "thumb": "assets/p/antistyle/foto02_t.jpg",
-   "w": 2200,
-   "h": 990
-  },
-  {
-   "src": "assets/p/antistyle/foto03.jpg",
-   "thumb": "assets/p/antistyle/foto03_t.jpg",
-   "w": 2200,
-   "h": 990
-  },
-  {
-   "src": "assets/p/antistyle/foto04.jpg",
-   "thumb": "assets/p/antistyle/foto04_t.jpg",
-   "w": 2200,
-   "h": 990
-  },
-  {
-   "src": "assets/p/antistyle/foto05.jpg",
-   "thumb": "assets/p/antistyle/foto05_t.jpg",
-   "w": 2200,
-   "h": 990
-  }
- ],
  "anima": [
   {
    "src": "assets/p/anima/s00.jpg",
@@ -384,6 +340,80 @@ window.ASSETS = {
    "thumb": "assets/p/ba-kartierung/k2_migration_t.jpg",
    "w": 928,
    "h": 1164
+  }
+ ],
+ "antistyle": [
+  {
+   "src": "assets/p/antistyle/plakat00.jpg",
+   "thumb": "assets/p/antistyle/plakat00_t.jpg",
+   "w": 1554,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/antistyle/b0_titel00.jpg",
+   "thumb": "assets/p/antistyle/b0_titel00_t.jpg",
+   "w": 1556,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/antistyle/b1_dito.jpg",
+   "thumb": "assets/p/antistyle/b1_dito_t.jpg",
+   "w": 1512,
+   "h": 760
+  },
+  {
+   "src": "assets/p/antistyle/b2_zug.jpg",
+   "thumb": "assets/p/antistyle/b2_zug_t.jpg",
+   "w": 1860,
+   "h": 1060
+  },
+  {
+   "src": "assets/p/antistyle/b3_wand.jpg",
+   "thumb": "assets/p/antistyle/b3_wand_t.jpg",
+   "w": 2060,
+   "h": 840
+  },
+  {
+   "src": "assets/p/antistyle/b4_sammelband00.jpg",
+   "thumb": "assets/p/antistyle/b4_sammelband00_t.jpg",
+   "w": 1556,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/antistyle/b5_sammelband00.jpg",
+   "thumb": "assets/p/antistyle/b5_sammelband00_t.jpg",
+   "w": 1556,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/antistyle/b6_tag.jpg",
+   "thumb": "assets/p/antistyle/b6_tag_t.jpg",
+   "w": 900,
+   "h": 2200
+  },
+  {
+   "src": "assets/p/antistyle/foto00.jpg",
+   "thumb": "assets/p/antistyle/foto00_t.jpg",
+   "w": 2200,
+   "h": 990
+  },
+  {
+   "src": "assets/p/antistyle/foto01.jpg",
+   "thumb": "assets/p/antistyle/foto01_t.jpg",
+   "w": 2200,
+   "h": 990
+  },
+  {
+   "src": "assets/p/antistyle/foto02.jpg",
+   "thumb": "assets/p/antistyle/foto02_t.jpg",
+   "w": 2200,
+   "h": 990
+  },
+  {
+   "src": "assets/p/antistyle/foto03.jpg",
+   "thumb": "assets/p/antistyle/foto03_t.jpg",
+   "w": 2200,
+   "h": 990
   }
  ]
 };

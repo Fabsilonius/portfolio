@@ -343,12 +343,17 @@
       p.type === "about" ? null : h("footer", {}, h("span", {}, label), h("span", { class: "mono" }, isPage ? t("pagePreview") : `${i + 1} / ${imgs(p).length}`)));
   }
 
-  // Animation in Endlosschleife, ohne Ton
-  function videoCard(p) {
-    const v = h("video", { src: p.video, autoplay: "", loop: "", playsinline: "", preload: "auto", "aria-label": `${p.title} – ${t("animation")}` });
-    v.muted = true;                       // erst stumm darf das Video von selbst starten
-    return h("figure", { class: "gcard img video" }, v,
-      h("footer", {}, h("span", {}, t("animation")), h("span", { class: "mono" }, "Loop")));
+  // Animation in Endlosschleife: animiertes Bild (WebP/GIF) oder stummes Video
+  function animCard(p) {
+    const label = `${p.title} – ${t("animation")}`;
+    let el;
+    if (/\.(webp|gif)$/i.test(p.anim)) el = h("img", { src: p.anim, alt: label, loading: "lazy" });
+    else {
+      el = h("video", { src: p.anim, autoplay: "", loop: "", playsinline: "", preload: "auto", "aria-label": label });
+      el.muted = true;                     // erst stumm darf das Video von selbst starten
+    }
+    return h("figure", { class: "gcard img video" }, el,
+      h("footer", {}, h("span", {}, t("animation")), h("span", { class: "mono" }, p.animCredit || "Loop")));
   }
 
   function thesisCard(p) {
@@ -393,8 +398,10 @@
     else if (p.type === "app") {
       (p.links || []).forEach(l => gallery.append(linkCard(p, l)));
       im.slice(1).forEach((a, i) => gallery.append(imageCard(p, a, i + 1)));
-    } else im.forEach((a, i) => gallery.append(imageCard(p, a, i)));
-    if (p.video) gallery.append(videoCard(p));
+    } else im.forEach((a, i) => {
+      gallery.append(imageCard(p, a, i));
+      if (i === 0 && p.anim) gallery.append(animCard(p));   // Animation direkt nach dem ersten Bild
+    });
     for (let i = 0; i < (p.placeholders || 0); i++) gallery.append(placeholderCard(i));
     layer.hidden = false;
     if (p.type === "about") typeIn(gallery.firstChild);

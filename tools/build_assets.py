@@ -119,6 +119,15 @@ if ONLY:
 elif os.path.isdir(OUT):
     shutil.rmtree(OUT)
 
+def pdf_crop(pid, path, page, rect, name, zoom=4):
+    """Ausschnitt einer PDF-Seite (rect in PDF-Punkten) scharf rendern."""
+    if skip(pid):
+        return
+    pg = fitz.open(path)[page]
+    pix = pg.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=fitz.Rect(*rect), alpha=False)
+    save(Image.frombytes("RGB", (pix.width, pix.height), pix.samples), pid, name)
+
+
 # Entwerfen
 pdf_pages("pro1", f"{P}/Pro 1/Kopie von Plan_Pro1_Stegreif_Abgabe.pdf", pages=[0], n=1, prefix="plan")
 # Seiten = Seitenzahlen im PDF (1-basiert), in der gewünschten Reihenfolge
@@ -160,15 +169,6 @@ if os.path.isdir(c3d) and not skip("ciudad3d"):
             save(Image.open(f"{c3d}/{f}"), "ciudad3d", "shot"); break
 
 
-def pdf_crop(pid, path, page, rect, name, zoom=4):
-    """Ausschnitt einer PDF-Seite (rect in PDF-Punkten) scharf rendern."""
-    if skip(pid):
-        return
-    pg = fitz.open(path)[page]
-    pix = pg.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=fitz.Rect(*rect), alpha=False)
-    save(Image.frombytes("RGB", (pix.width, pix.height), pix.samples), pid, name)
-
-
 # BA-Kartierung: nur die Karten auf S. 24 und 25 der Bachelorarbeit
 ba_pdf = f"{P}/Bachelor Arbeit/Kopie von Bachelorarbeit.pdf"
 pdf_crop("ba-kartierung", ba_pdf, 24, (143, 95, 412, 336), "k0_gesamt")
@@ -193,10 +193,19 @@ pdf_pages("new-urban-order", f"{P}/Sonstiges/NUO_Displaceability_Josef_Albers - 
 # Anders sehen
 pdf_pages("antistyle", f"{P}/Subkulturen/Collage_Fabian_Schlag_SPM_Subkulturen_komprimiert.pdf",
           pages=[0], n=1, prefix="plakat")
+# Ausschnitte aus der Broschüre (Seitenzahlen 1-basiert, Rechtecke in PDF-Punkten)
+bro = f"{P}/Subkulturen/Broschüre_Subkulturen_12.2.2026.pdf"
+pdf_pages("antistyle", bro, pages=[0], n=1, prefix="b0_titel")
+pdf_crop("antistyle", bro, 1, (190, 318, 568, 508), "b1_dito")
+pdf_crop("antistyle", bro, 2, (60, 525, 525, 790), "b2_zug")
+pdf_crop("antistyle", bro, 5, (45, 305, 560, 515), "b3_wand")
+pdf_pages("antistyle", bro, pages=[7], n=1, prefix="b4_sammelband")
+pdf_pages("antistyle", bro, pages=[8], n=1, prefix="b5_sammelband")
+pdf_crop("antistyle", bro, 9, (170, 80, 440, 740), "b6_tag")
 sub = os.path.join(SRC, "Uni Projekt Subkulturen ")
 if os.path.isdir(sub):
     jpgs = sorted(f for f in os.listdir(sub) if f.lower().endswith(".jpg"))
-    for k, f in enumerate(jpgs[:: max(1, len(jpgs) // 6)][:6]):
+    for k, f in enumerate(jpgs[:: max(1, len(jpgs) // 4)][:4]):
         photo("antistyle", os.path.join(sub, f), f"foto{k:02d}")
 pdf_pages("anima", f"{P}/Anima Urbis/Kopie von InterSpecies_InterSpacespdf.pdf",
           pages=[0, 2, 4, 6, 8, 12], n=6)
