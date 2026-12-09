@@ -287,7 +287,7 @@
         metaRow(t("year"), p.year), metaRow(t("place"), p.place), metaRow(t("format"), L(p.format)), metaRow(t("team"), p.team), metaRow(t("role"), L(p.role))),
       cta.length ? h("div", { class: "cta" }, cta) : null,
       p.type === "about" ? null : h("figure", { class: "mini" + (p.geo?.locator ? " world" : "") }, mini));
-    // Orte in Südamerika: kleine Weltkarte statt Hamburger Schwarzplan
+    // Orte im Ausland (Südamerika, Cluj): kleine Karte statt Hamburger Schwarzplan
     if (p.geo?.locator) requestAnimationFrame(() => window.Locator(mini, p.geo.far.map(id => window.FAR[id]), lang));
     else if (p.type !== "about") requestAnimationFrame(() => new window.City(mini, { static: true, project: p }));
     return card;

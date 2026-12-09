@@ -137,7 +137,7 @@ a.gcard:hover, button.gcard:hover { transform: translateY(-3px); box-shadow: 0 1
 .gcard.overview.about > * { break-inside: avoid; }
 .gcard.overview.about h2 { font-size: 52px; margin-top: 0; }
 .gcard.overview.about .text { font-size: 16.5px; }
-.overview .text a { color: inherit; text-decoration-color: var(--acc); text-underline-offset: 3px; }
+.overview .text a { color: inherit; text-decoration-color: currentColor; text-underline-offset: 3px; }
 .overview .text a:hover { color: var(--acc); }
 .overview .text { font-size: 15px; line-height: 1.5; margin: 0 0 16px; }
 .overview h3 { font-weight: 400; color: var(--mute); margin: 18px 0 6px; }

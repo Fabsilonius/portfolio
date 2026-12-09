@@ -257,7 +257,7 @@ window.PROJECTS = [
       { label: { de: "Map auf Kumu", en: "Map on Kumu" }, url: "https://kumu.io/SDGColab/well-being-of-youth-in-cluj" },
       { label: { de: "Auf OurCluj", en: "On OurCluj" }, url: "https://ourcluj.city/system-map/" }
     ],
-    geo: { far: ["cluj"] } },
+    geo: { far: ["cluj"], locator: true } },
 
   { id: "youthdata", cat: "mitgewirkt", type: "app",
     title: "School of Possibilities",
@@ -272,12 +272,12 @@ window.PROJECTS = [
     },
     tags: ["Data Literacy", "Partizipation"],
     links: [{ label: { de: "School of Possibilities", en: "School of Possibilities" }, url: "https://www.schoolofpossibilities.org/about" }],
-    geo: { far: ["cluj"] } },
+    geo: { far: ["cluj"], locator: true } },
 
   { id: "ourcluj-book", cat: "mitgewirkt", type: "app",
     title: "Imagining Futures, Sharing Power",
     sub: { de: "OurCluj Workbook", en: "OurCluj Workbook" },
-    year: "[Jahr]", place: "Cluj-Napoca",
+    year: "2024", place: "Cluj-Napoca",
     format: { de: "Publikation (Issuu)", en: "Publication (Issuu)" },
     team: "OurCluj · SDG Colab",
     role: { de: "Portfolio Guide – Projektkoordination und Umsetzung", en: "Portfolio guide – project coordination and delivery" },
@@ -287,7 +287,7 @@ window.PROJECTS = [
     },
     tags: ["Workbook", "Co-Creation"],
     links: [{ label: { de: "Auf Issuu lesen", en: "Read on Issuu" }, url: "https://issuu.com/ourcluj/docs/ourcluj" }],
-    geo: { far: ["cluj"] } },
+    geo: { far: ["cluj"], locator: true } },
 
   // ── Über mich (nicht im Kreis) ──────────────────────────────────
   // text: Absätze, Links als [Text](URL)

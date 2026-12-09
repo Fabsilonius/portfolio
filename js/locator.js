@@ -1,4 +1,4 @@
-// Kleine Weltkarte für Projekte außerhalb Europas (statt Schwarzplan in der Projektansicht):
+// Kleine Weltkarte für Projekte im Ausland (geo.locator; statt Schwarzplan in der Projektansicht):
 // Meer im Wasserton des Schwarzplans, Land hell, Orte als rote Pins mit schlichter Beschriftung.
 (function () {
   const ACC = "#d9482b", SEA = "rgb(196,209,217)", LAND = "#fafaf8", INK = "#2b2b2b";
