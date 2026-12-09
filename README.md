@@ -6,8 +6,11 @@ Schwarzplan Hamburgs. Statisch, ohne Build-Schritt, für GitHub Pages.
 - `index.html`, `css/style.css`
 - `js/data.js` – alle Texte, Kategorien, Projekte, Links und Orte (hier bearbeiten)
 - `js/city.js` – Schwarzplan: Flug zu Projektorten, Pfeile zu Orten außerhalb
+- `js/locator.js` + `assets/world.js` – kleine Weltkarte für Projekte in Südamerika (`geo.locator`),
+  Landflächen aus Natural Earth (gemeinfrei), erzeugt mit `tools/build_world.py`
 - `js/app.js` – Fläche, Zoom, Projektansicht, Index, Kontakt
 - `assets/p/` – Vorschaubilder, erzeugt mit `tools/build_assets.py`
+- `assets/v/` – Animationen (Video, von Hand abgelegt; `video:` in `data.js`)
 - `assets/city/` – Schwarzplan-Bilder + Orte, erzeugt mit `tools/fetch_plan.py` + `tools/build_plan.py`
 - `tools/geo/orte.geojson` – Projektflächen (EPSG:25832, Feld `id` → `ort1` … in `data.js`)
 

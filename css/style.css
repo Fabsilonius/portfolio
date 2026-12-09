@@ -210,3 +210,8 @@ a.gcard:hover, button.gcard:hover { transform: translateY(-3px); box-shadow: 0 1
 .caret { display: inline-block; width: 0; position: relative; }
 .caret::after { content: ""; position: absolute; left: 1px; top: -0.95em; width: 2px; height: 1.1em; background: var(--acc); animation: blink .7s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* Weltkarte (Orte außerhalb Europas) und Animation */
+.mini.world .mini-city { height: 240px; }
+.gcard.img.video { margin: 0; }
+.gcard.img.video video { width: 100%; display: block; background: #f4f4f2; }

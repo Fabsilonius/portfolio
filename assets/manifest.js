@@ -44,56 +44,6 @@ window.ASSETS = {
    "h": 2200
   }
  ],
- "ciudad": [
-  {
-   "src": "assets/p/ciudad/s00.jpg",
-   "thumb": "assets/p/ciudad/s00_t.jpg",
-   "w": 1565,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/ciudad/s01.jpg",
-   "thumb": "assets/p/ciudad/s01_t.jpg",
-   "w": 2200,
-   "h": 1559
-  },
-  {
-   "src": "assets/p/ciudad/s02.jpg",
-   "thumb": "assets/p/ciudad/s02_t.jpg",
-   "w": 1569,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/ciudad/s03.jpg",
-   "thumb": "assets/p/ciudad/s03_t.jpg",
-   "w": 1569,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/ciudad/plakat000.jpg",
-   "thumb": "assets/p/ciudad/plakat000_t.jpg",
-   "w": 1562,
-   "h": 2200
-  },
-  {
-   "src": "assets/p/ciudad/plakat100.jpg",
-   "thumb": "assets/p/ciudad/plakat100_t.jpg",
-   "w": 2200,
-   "h": 1559
-  },
-  {
-   "src": "assets/p/ciudad/plakat200.jpg",
-   "thumb": "assets/p/ciudad/plakat200_t.jpg",
-   "w": 2200,
-   "h": 1559
-  },
-  {
-   "src": "assets/p/ciudad/plakat300.jpg",
-   "thumb": "assets/p/ciudad/plakat300_t.jpg",
-   "w": 2200,
-   "h": 1559
-  }
- ],
  "ba": [
   {
    "src": "assets/p/ba/s00.jpg",
@@ -336,6 +286,104 @@ window.ASSETS = {
    "thumb": "assets/p/pro1/s05_t.jpg",
    "w": 1569,
    "h": 2200
+  }
+ ],
+ "ciudad": [
+  {
+   "src": "assets/p/ciudad/m0a.jpg",
+   "thumb": "assets/p/ciudad/m0a_t.jpg",
+   "w": 980,
+   "h": 637
+  },
+  {
+   "src": "assets/p/ciudad/m0b.jpg",
+   "thumb": "assets/p/ciudad/m0b_t.jpg",
+   "w": 2200,
+   "h": 1430
+  },
+  {
+   "src": "assets/p/ciudad/m1a.jpg",
+   "thumb": "assets/p/ciudad/m1a_t.jpg",
+   "w": 980,
+   "h": 637
+  },
+  {
+   "src": "assets/p/ciudad/m1b.jpg",
+   "thumb": "assets/p/ciudad/m1b_t.jpg",
+   "w": 2200,
+   "h": 1430
+  },
+  {
+   "src": "assets/p/ciudad/m2a.jpg",
+   "thumb": "assets/p/ciudad/m2a_t.jpg",
+   "w": 980,
+   "h": 637
+  },
+  {
+   "src": "assets/p/ciudad/m2b.jpg",
+   "thumb": "assets/p/ciudad/m2b_t.jpg",
+   "w": 2200,
+   "h": 1430
+  },
+  {
+   "src": "assets/p/ciudad/m3a.jpg",
+   "thumb": "assets/p/ciudad/m3a_t.jpg",
+   "w": 980,
+   "h": 637
+  },
+  {
+   "src": "assets/p/ciudad/m3b.jpg",
+   "thumb": "assets/p/ciudad/m3b_t.jpg",
+   "w": 2200,
+   "h": 1430
+  },
+  {
+   "src": "assets/p/ciudad/m4a.jpg",
+   "thumb": "assets/p/ciudad/m4a_t.jpg",
+   "w": 1120,
+   "h": 700
+  },
+  {
+   "src": "assets/p/ciudad/m4b.jpg",
+   "thumb": "assets/p/ciudad/m4b_t.jpg",
+   "w": 2200,
+   "h": 1430
+  }
+ ],
+ "ciudad3d": [
+  {
+   "src": "assets/p/ciudad3d/shot.jpg",
+   "thumb": "assets/p/ciudad3d/shot_t.jpg",
+   "w": 2200,
+   "h": 1091
+  }
+ ],
+ "new-urban-order": [
+  {
+   "src": "assets/p/new-urban-order/plakat00.jpg",
+   "thumb": "assets/p/new-urban-order/plakat00_t.jpg",
+   "w": 1554,
+   "h": 2200
+  }
+ ],
+ "ba-kartierung": [
+  {
+   "src": "assets/p/ba-kartierung/k0_gesamt.jpg",
+   "thumb": "assets/p/ba-kartierung/k0_gesamt_t.jpg",
+   "w": 1076,
+   "h": 964
+  },
+  {
+   "src": "assets/p/ba-kartierung/k1_selbststaendig.jpg",
+   "thumb": "assets/p/ba-kartierung/k1_selbststaendig_t.jpg",
+   "w": 912,
+   "h": 1152
+  },
+  {
+   "src": "assets/p/ba-kartierung/k2_migration.jpg",
+   "thumb": "assets/p/ba-kartierung/k2_migration_t.jpg",
+   "w": 928,
+   "h": 1164
   }
  ]
 };

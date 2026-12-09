@@ -137,11 +137,43 @@ pdf_pages("pro2", f"{pro2}/Kontextkarte.pdf", pages=[0], n=1, prefix="e_kontext"
 pdf_pages("pro2", f"{pro2}/Mobilität_Ohne_Isochrone_Neu.pdf", pages=[0], n=1, prefix="f_mobil")
 pdf_pages("pro2", f"{pro2}/Öffentlicher Raum_Neu.pdf", pages=[0], n=1, prefix="g_oeffraum")
 
-# Räume lesen
+# Räume lesen: nur die Space-Syntax-Karten (visuell stark, ohne Textplakate)
 dichte = f"{P}/Dichte: Space-Syntax Analyse"
-pdf_pages("ciudad", f"{dichte}/Kopie von 08_Broschüre_Denecke_Schlag.pdf", n=4)
-for i, f in enumerate(["08_02_A2", "08_03_A1", "08_04_A1", "08_05_A2"]):
-    pdf_pages("ciudad", f"{dichte}/Kopie von {f}_zuschnitt.pdf", pages=[0], n=1, prefix=f"plakat{i}")
+SYNTAX = [("Kopie von Ciudad_integration_hh_r3_neu.jpg", "Kopie von Rocinha_integration_R3.png"),
+          ("Kopie von Ciudad_connectivity_neu.jpg", "Kopie von Rocinha_Connectivity.png"),
+          ("Kopie von Ciudad_relativised_entropy_r3_neu.jpg", "Kopie von Rocinha_relaitve_entropy.png"),
+          ("Kopie von Ciudad_harmonic_mean_depth_neu.jpg", "Kopie von Rocinha_harmonic_mean_depth.png"),
+          ("Kopie von CDD_Node_Count_R3_neu.jpg", "Kopie von Rocinha_node_count.png")]
+if not skip("ciudad"):
+    for k, (c, r) in enumerate(SYNTAX):
+        for city, folder, f in (("a", "Ciudad_pngs", c), ("b", "Rochinia_pngs", r)):
+            im = Image.open(f"{dichte}/{folder}/{f}")
+            if im.mode == "RGBA":                       # transparente Karten auf Schwarz
+                bg = Image.new("RGB", im.size, (0, 0, 0)); bg.paste(im, mask=im.split()[3]); im = bg
+            save(im, "ciudad", f"m{k}{city}")
+
+# Stadt kartieren: Screenshot der 3D-Anwendung als Vorschau
+c3d = f"{P}/Ciudad de Dios & Rocinha in 3D"
+if os.path.isdir(c3d) and not skip("ciudad3d"):
+    for f in sorted(os.listdir(c3d)):
+        if f.lower().endswith((".png", ".jpg", ".jpeg")):
+            save(Image.open(f"{c3d}/{f}"), "ciudad3d", "shot"); break
+
+
+def pdf_crop(pid, path, page, rect, name, zoom=4):
+    """Ausschnitt einer PDF-Seite (rect in PDF-Punkten) scharf rendern."""
+    if skip(pid):
+        return
+    pg = fitz.open(path)[page]
+    pix = pg.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=fitz.Rect(*rect), alpha=False)
+    save(Image.frombytes("RGB", (pix.width, pix.height), pix.samples), pid, name)
+
+
+# BA-Kartierung: nur die Karten auf S. 24 und 25 der Bachelorarbeit
+ba_pdf = f"{P}/Bachelor Arbeit/Kopie von Bachelorarbeit.pdf"
+pdf_crop("ba-kartierung", ba_pdf, 24, (143, 95, 412, 336), "k0_gesamt")
+pdf_crop("ba-kartierung", ba_pdf, 23, (30, 470, 258, 758), "k1_selbststaendig")
+pdf_crop("ba-kartierung", ba_pdf, 23, (282, 467, 514, 758), "k2_migration")
 
 # Forschen (nur Titelseite + zwei Seiten für den Stapel)
 pdf_pages("ba", f"{P}/Bachelor Arbeit/Kopie von Bachelorarbeit.pdf", pages=[0, 3, 8], n=3,
@@ -153,6 +185,10 @@ pdf_pages("ma", f"{P}/Masterthesis/Kopie von Schlag_Fabian_390419_Masterthesis_S
 atlas = os.path.expanduser("~/portfolio-gruendach-atlas/docs/img/atlas.png")
 if os.path.exists(atlas) and not skip("wga"):
     save(Image.open(atlas), "wga", "atlas")
+
+# Anders sehen: New Urban Order (Plakat; die Animation liegt fest in assets/v/)
+pdf_pages("new-urban-order", f"{P}/Sonstiges/NUO_Displaceability_Josef_Albers - Lukas Barnes, Fabian Schlag.pdf",
+          pages=[0], n=1, prefix="plakat")
 
 # Anders sehen
 pdf_pages("antistyle", f"{P}/Subkulturen/Collage_Fabian_Schlag_SPM_Subkulturen_komprimiert.pdf",

@@ -27,7 +27,7 @@
       images: n => n === 1 ? "1 Bild" : `${n} Bilder`,
       overviewCard: "Überblick",
       onRequest: "Volltext auf Anfrage", request: "Vollzugriff anfragen",
-      pagePreview: "Seitenvorschau", page: "Seite", open: "öffnen",
+      pagePreview: "Seitenvorschau", animation: "Animation", page: "Seite", open: "öffnen",
       placeholder: "Platzhalter · Material folgt", linkMissing: "Link folgt",
       app: "Anwendung", back: "Zurück", team: "Team", place: "Ort", format: "Format", year: "Jahr",
       stations: "Stationen", languages: "Sprachen",
@@ -44,7 +44,7 @@
       images: n => n === 1 ? "1 image" : `${n} images`,
       overviewCard: "Overview",
       onRequest: "Full text on request", request: "Request full access",
-      pagePreview: "Page preview", page: "Page", open: "open",
+      pagePreview: "Page preview", animation: "Animation", page: "Page", open: "open",
       placeholder: "Placeholder · material to follow", linkMissing: "Link to follow",
       app: "Application", back: "Back", team: "Team", place: "Place", format: "Format", year: "Year",
       stations: "Stations", languages: "Languages",
@@ -286,8 +286,10 @@
       : h("div", { class: "meta" },
         metaRow(t("year"), p.year), metaRow(t("place"), p.place), metaRow(t("format"), L(p.format)), metaRow(t("team"), p.team)),
       cta.length ? h("div", { class: "cta" }, cta) : null,
-      p.type === "about" ? null : h("figure", { class: "mini" }, mini));
-    if (p.type !== "about") requestAnimationFrame(() => new window.City(mini, { static: true, project: p }));
+      p.type === "about" ? null : h("figure", { class: "mini" + (p.geo?.locator ? " world" : "") }, mini));
+    // Orte in Südamerika: kleine Weltkarte statt Hamburger Schwarzplan
+    if (p.geo?.locator) requestAnimationFrame(() => window.Locator(mini, p.geo.far.map(id => window.FAR[id]), lang));
+    else if (p.type !== "about") requestAnimationFrame(() => new window.City(mini, { static: true, project: p }));
     return card;
   }
 
@@ -334,11 +336,19 @@
 
   function imageCard(p, a, i) {
     if (p.type === "about") return photoCard(p, a, i);
-    const isPage = p.type === "pdf";
-    const label = isPage ? `${i + 1} / ${imgs(p).length}` : (p.type === "about" ? "" : p.title);
+    const isPage = p.type === "pdf", cap = p.captions?.[i];
+    const label = cap ? L(cap) : isPage ? `${i + 1} / ${imgs(p).length}` : p.title;
     return h("button", { class: "gcard img", style: `aspect-ratio:${a.w}/${a.h}`, onclick: () => lightbox(p, i) },
       h("img", { src: a.thumb, "data-full": a.src, alt: `${p.title} – ${label}`, loading: "lazy" }),
-      p.type === "about" ? null : h("footer", {}, h("span", {}, label), h("span", { class: "mono" }, isPage ? t("pagePreview") : `${a.w} × ${a.h}`)));
+      p.type === "about" ? null : h("footer", {}, h("span", {}, label), h("span", { class: "mono" }, isPage ? t("pagePreview") : `${i + 1} / ${imgs(p).length}`)));
+  }
+
+  // Animation in Endlosschleife, ohne Ton
+  function videoCard(p) {
+    const v = h("video", { src: p.video, autoplay: "", loop: "", playsinline: "", preload: "auto", "aria-label": `${p.title} – ${t("animation")}` });
+    v.muted = true;                       // erst stumm darf das Video von selbst starten
+    return h("figure", { class: "gcard img video" }, v,
+      h("footer", {}, h("span", {}, t("animation")), h("span", { class: "mono" }, "Loop")));
   }
 
   function thesisCard(p) {
@@ -384,6 +394,7 @@
       (p.links || []).forEach(l => gallery.append(linkCard(p, l)));
       im.slice(1).forEach((a, i) => gallery.append(imageCard(p, a, i + 1)));
     } else im.forEach((a, i) => gallery.append(imageCard(p, a, i)));
+    if (p.video) gallery.append(videoCard(p));
     for (let i = 0; i < (p.placeholders || 0); i++) gallery.append(placeholderCard(i));
     layer.hidden = false;
     if (p.type === "about") typeIn(gallery.firstChild);
@@ -411,7 +422,8 @@
     const a = im[i];
     $("#lb-img").src = a.src;
     const ph = p.type === "about" && (p.photos || [])[i];
-    $("#lb-cap").textContent = (ph ? L(ph) : p.title) + ` · ${i + 1}/${im.length}` + (p.type === "pdf" ? ` · ${t("pagePreview")} – ${t("onRequest")}` : "");
+    const cap = ph || p.captions?.[i];
+    $("#lb-cap").textContent = (cap ? `${p.title} · ${L(cap)}` : p.title) + ` · ${i + 1}/${im.length}` + (p.type === "pdf" ? ` · ${t("pagePreview")} – ${t("onRequest")}` : "");
   }
   const lbMove = d => { if (!lbState) return; lbState.i = (lbState.i + d + lbState.im.length) % lbState.im.length; showLb(); };
   $("#lb-prev").onclick = () => lbMove(-1);

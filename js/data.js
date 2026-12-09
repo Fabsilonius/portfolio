@@ -60,8 +60,8 @@ window.PROJECTS = [
     format: { de: "Studienprojekt pro1 · Bericht + Plan A0", en: "Study project pro1 · report + A0 plan" },
     team: "Marvin Höschen, Marlen Otto, Fabian Schlag · TH Lübeck, Prof.in Dr. Kendra Busche, Prof.in Lydia Rintz",
     text: {
-      de: "Wie wird aus einer Verkehrsachse ein Ort, an dem man bleiben will? Bestandsanalyse, Leitbild und Entwurf für einen Abschnitt der Magistrale – vom Schwarzplan bis zum Straßenquerschnitt. [Deine Rolle im Team]",
-      en: "How does a traffic artery become a place people want to stay? Analysis, guiding vision and design for a section of the arterial road – from figure-ground plan to street section. [Your role in the team]"
+      de: "Wie wird aus einer Verkehrsachse ein Ort, an dem man bleiben will? Bestandsanalyse, Leitbild und Entwurf für einen Abschnitt der Magistrale – vom Schwarzplan bis zum Straßenquerschnitt.",
+      en: "How does a traffic artery become a place people want to stay? Analysis, guiding vision and design for a section of the arterial road – from figure-ground plan to street section."
     },
     tags: ["Städtebaulicher Entwurf", "Bestandsanalyse", "Leitbild"],
     geo: { areas: ["ort1"] } },
@@ -73,8 +73,8 @@ window.PROJECTS = [
     format: { de: "Modul Forschung und Synthese · Broschüre", en: "Research & synthesis module · brochure" },
     team: "Fabian Schlag, Ann-Christin Röpkes, Marius Henning · TH Lübeck, Prof. Dr. Marcus Menzl",
     text: {
-      de: "Hamburg hat 16 offizielle Badestellen. Was wäre, wenn es 1000 wären? Eine Utopie zwischen Politik, Wasserqualität und Gesundheit – mit Bewertungsmatrix, Fokusräumen und Visionen. [Deine Rolle]",
-      en: "Hamburg has 16 official bathing spots. What if there were 1000? A utopia between policy, water quality and health – with an assessment matrix, focus areas and visions. [Your role]"
+      de: "Hamburg hat 16 offizielle Badestellen. Was wäre, wenn es 1000 wären? Eine Utopie zwischen Politik, Wasserqualität und Gesundheit – mit Freiraumplanung, Fokusräumen und Visionen.",
+      en: "Hamburg has 16 official bathing spots. What if there were 1000? A utopia between policy, water quality and health – with open space planning, focus areas and visions."
     },
     tags: ["Konzept", "Utopie", "Blaue Infrastruktur"],
     geo: { pins: ["ort2", "ort3", "ort4"] } },
@@ -82,41 +82,50 @@ window.PROJECTS = [
   // ── Stadt entwickeln ────────────────────────────────────────────
   { id: "pro2", cat: "entwickeln", type: "pdf",
     title: "Träume – Räume – Bäume",
-    sub: { de: "Stadtentwicklungskonzept für das Maria-Magdalenen-Quartier", en: "Urban development concept for the Maria Magdalenen quarter" },
+    sub: { de: "Integriertes Städtebauliches Entwicklungsprojekt", en: "Integrated urban development project" },
     year: "2025", place: "Lübeck · Altstadt, Maria-Magdalenen-Quartier",
-    format: { de: "Studienprojekt pro2 · 2 Plakate A1 + Karten", en: "Study project pro2 · 2 A1 posters + maps" },
-    team: "Ulv-Søren Dellmuth, Leon Denecke, Fabian Schlag, Annemarie Skrzynski-Fox · TH Lübeck, Studienprojekt Stadt und Quartier",
+    format: { de: "Plakate & Karten", en: "Posters & maps" },
+    team: "Ulv-Søren Dellmuth, Leon Denecke, Fabian Schlag, Annemarie Skrzynski-Fox · TH Lübeck, Prof. Dipl.-Ing. Frank Schwartze",
     text: {
-      de: "85 % versiegelt, kein einziger Park: Das Maria-Magdalenen-Quartier in der Lübecker Altstadt hat kaum Platz zum Durchatmen. Ausgehend von den Träumen junger Menschen entsteht ein Konzept in drei Handlungsfeldern – Natur erleben, Wege verbinden, Lieblingsorte schaffen – bis hinunter zur Maßnahmenkarte. [Deine Rolle im Team]",
-      en: "85 % sealed, not a single park: the Maria Magdalenen quarter in Lübeck’s old town has little room to breathe. Starting from young people’s dreams, the concept unfolds in three fields of action – experiencing nature, connecting paths, creating favourite places – down to a map of concrete measures. [Your role in the team]"
+      de: "85 % versiegelt, kein einziger Park: Das Maria-Magdalenen-Quartier in der Lübecker Altstadt hat kaum Platz zum Durchatmen. Ausgehend von den Träumen junger Menschen entsteht ein Konzept in drei Handlungsfeldern – Natur erleben, Wege verbinden, Lieblingsorte schaffen.",
+      en: "85 % sealed, not a single park: the Maria Magdalenen quarter in Lübeck’s old town has little room to breathe. Starting from young people’s dreams, the concept unfolds in three fields of action – experiencing nature, connecting paths, creating favourite places."
     },
     tags: ["Stadtentwicklungskonzept", "Öffentlicher Raum", "Entsiegelung"],
     geo: { far: ["luebeck"] } },
 
   // ── Räume lesen ─────────────────────────────────────────────────
-  { id: "ciudad", cat: "lesen", type: "pdf",
+  { id: "ciudad", cat: "lesen", type: "images",
     title: "Hierarchie und Kollektiv",
     sub: { de: "Organisation von Dichte in informellen Siedlungen", en: "How density is organised in informal settlements" },
     year: "2025", place: "Ciudad de Dios, Lima · Rocinha, Rio de Janeiro",
     format: { de: "Space-Syntax-Analyse · Broschüre + 4 Plakate", en: "Space syntax analysis · brochure + 4 posters" },
-    team: "[Leon] Denecke, Fabian Schlag · [Hochschule, Betreuung]",
+    team: "Leon Denecke, Fabian Schlag · [Hochschule, Betreuung]",
     text: {
-      de: "Geometrisches Raster gegen organisches Labyrinth: Zwei informelle Siedlungen im Vergleich, gelesen mit Integration, Konnektivität und Entropie (DepthmapX). [Link zur Online-Anwendung ergänzen]",
-      en: "Geometric grid versus organic labyrinth: two informal settlements compared through integration, connectivity and entropy (DepthmapX). [Add link to online application]"
+      de: "Geometrisches Raster gegen organisches Labyrinth: Zwei informelle Siedlungen im Vergleich, gelesen mit Integration, Konnektivität und Entropie (DepthmapX).",
+      en: "Geometric grid versus organic labyrinth: two informal settlements compared through integration, connectivity and entropy (DepthmapX)."
     },
     tags: ["Space Syntax", "DepthmapX", "Informelle Stadt"],
-    links: [{ label: { de: "Online-Anwendung", en: "Online application" }, url: "", placeholder: true }],
-    geo: { far: ["lima", "rio"] } },
+    // Bildunterschriften in der Reihenfolge der Bilder (tools/build_assets.py, SYNTAX)
+    captions: [["Integration R3", "Integration R3"], ["Konnektivität", "Connectivity"], ["Relativierte Entropie R3", "Relativised entropy R3"],
+      ["Harmonic Mean Depth", "Harmonic mean depth"], ["Node Count R3", "Node count R3"]]
+      .flatMap(([de, en]) => [{ de: `Ciudad de Dios · ${de}`, en: `Ciudad de Dios · ${en}` }, { de: `Rocinha · ${de}`, en: `Rocinha · ${en}` }]),
+    geo: { far: ["lima", "rio"], locator: true } },
 
-  { id: "ba-kartierung", cat: "lesen", type: "pdf",
-    title: "[BA-Kartierung]",
-    sub: { de: "[Untertitel]", en: "[Subtitle]" },
-    year: "2022", place: "Hamburg-Harburg",
-    format: { de: "Kartierung", en: "Mapping" },
-    team: "[…]",
-    text: { de: "[Kurzbeschreibung der Kartierung aus der Bachelorarbeit.]", en: "[Short description of the mapping from the bachelor thesis.]" },
-    tags: ["Kartierung"],
-    placeholders: 4,
+  { id: "ba-kartierung", cat: "lesen", type: "images",
+    title: "Wer führt die Läden?",
+    sub: { de: "Kartierung der Geschäfte in der Harburger Innenstadt", en: "Mapping the shops of Harburg’s town centre" },
+    year: "2022", place: "Hamburg-Harburg · Innenstadt",
+    format: { de: "Kartierung · Teil der Bachelorarbeit", en: "Mapping · part of the bachelor thesis" },
+    team: "Fabian Schlag · HCU Hamburg",
+    text: {
+      de: "103 Geschäfte, zwei Fragen: Wird der Laden selbstständig oder als Kette geführt, und haben die Inhaber*innen einen Migrationshintergrund? 61 % der Geschäfte sind selbstständig geführt, davon 70 % von Menschen mit Migrationshintergrund. Die Karten zeigen die Innenstadt als selbstgebauten Ankunftsraum.",
+      en: "103 shops, two questions: is the shop run independently or as part of a chain, and do the owners have a migration background? 61 % of the shops are independent, 70 % of those run by people with a migration background. The maps show the town centre as a self-built arrival space."
+    },
+    captions: [
+      { de: "Selbstständig oder Kette, mit oder ohne Migrationshintergrund", en: "Independent or chain, with or without migration background" },
+      { de: "Geschäft: selbstständig oder Ladenkette", en: "Shop: independent or chain" },
+      { de: "Inhaber*innen: mit oder ohne Migrationshintergrund", en: "Owners: with or without migration background" }
+    ],
     geo: { areas: ["ort5"] } },
 
   // ── Stadt erforschen ────────────────────────────────────────────
@@ -127,8 +136,8 @@ window.PROJECTS = [
     format: { de: "Bachelorarbeit · Kultur der Metropole, HCU Hamburg", en: "Bachelor thesis · Metropolitan Culture, HafenCity University" },
     team: "Betreuung: Prof. Dr. Hanna Göbel, Prof. Dr. Johanna Hoerning",
     text: {
-      de: "Wie kommen Menschen in einem Stadtteil an, der selbst vom Ankommen geprägt ist? Teilnehmende Beobachtung und Gespräche in Harburg. [2–3 Sätze zu Ergebnis]",
-      en: "How do people arrive in a district that is itself shaped by arrival? Participant observation and interviews in Harburg. [2–3 sentences on findings]"
+      de: "Wie kommen Menschen in einem postmigrantischen Stadtteil an? Was sind ihre wichtigsten Praktiken? Die Bachelorarbeit, die im Rahmen dieser Fragestellung entstanden ist, erforscht die Innenstadt Harburgs aus ethnologischer Perspektive.",
+      en: "How do people arrive in a post-migrant district? What are their most important practices? The bachelor thesis that grew out of these questions explores Harburg’s town centre from an ethnological perspective."
     },
     tags: ["Ethnographie", "Migration", "Feldforschung"],
     geo: { areas: ["ort5"] } },
@@ -166,14 +175,17 @@ window.PROJECTS = [
     sub: { de: "Zwei informelle Siedlungen als 3D-Modell im Browser", en: "Two informal settlements as 3D models in the browser" },
     year: "2025", place: "Lima · Rio de Janeiro",
     format: { de: "3D-Web-Anwendung", en: "3D web application" },
-    team: "[…]",
-    text: { de: "[Kurztext zur 3D-Anwendung – gehört zur Space-Syntax-Analyse „Hierarchie und Kollektiv“.]", en: "[Short text about the 3D application – part of the space syntax study “Hierarchy and Collective”.]" },
+    team: "Leon Denecke, Fabian Schlag",
+    text: {
+      de: "Die 3D-Anwendung gehört zur Space-Syntax-Analyse „Hierarchie und Kollektiv“ und verdeutlicht, wie räumliche Gegebenheiten die urbane Dichte prägen. Dafür eignet sich die 3D-Visualisierung zweier Orte mit unterschiedlichen Höhenprofilen.",
+      en: "The 3D application belongs to the space syntax study “Hierarchy and Collective” and shows how spatial conditions shape urban density. A 3D view of two places with very different terrain makes this tangible."
+    },
     tags: ["3D", "Web"],
     links: [
       { label: { de: "Ciudad de Dios 3D", en: "Ciudad de Dios 3D" }, url: "https://fabsilonius.github.io/Ciudad_3D/" },
       { label: { de: "Rocinha 3D", en: "Rocinha 3D" }, url: "https://fabsilonius.github.io/Rocinha_3D/" }
     ],
-    geo: { far: ["lima", "rio"] } },
+    geo: { far: ["lima", "rio"], locator: true } },
 
   // ── Anders hinsehen ─────────────────────────────────────────────
   { id: "antistyle", cat: "sehen", type: "pdf",
@@ -193,7 +205,7 @@ window.PROJECTS = [
   { id: "anima", cat: "sehen", type: "pdf",
     title: "InterSpecies / InterSpaces",
     sub: { de: "Von Menschen und anderen Tieren · Anima Urbis", en: "Of humans and other animals · Anima Urbis" },
-    year: "[Jahr]", place: "Hamburg",
+    year: "2020", place: "Hamburg",
     format: { de: "Publikation (mitgewirkt)", en: "Publication (contributor)" },
     team: "Beitrag „Wer ist schuld?“ mit Leon Denecke, Tula-Marie Necker · HCU Hamburg",
     text: {
@@ -204,16 +216,18 @@ window.PROJECTS = [
     links: [{ label: { de: "Bei repOS HCU lesen", en: "Read on repOS HCU" }, url: "https://repos.hcu-hamburg.de/handle/hcu/536" }],
     geo: { dashed: ["hamburg"] } },
 
-  { id: "lukas-alesa", cat: "sehen", type: "app",
-    title: "[Projekt mit Lukas und Alesa]",
-    sub: { de: "[Untertitel]", en: "[Subtitle]" },
-    year: "[Jahr]", place: "Wilhelmsburg · Reiherstiegviertel",
-    format: { de: "Experiment · GIF / Anwendung", en: "Experiment · GIF / application" },
-    team: "Lukas […], Alesa […], Fabian Schlag",
-    text: { de: "[Kurztext zur Abgabe.]", en: "[Short text about the project.]" },
-    tags: ["Experimentell"],
-    links: [{ label: { de: "Ansehen", en: "View" }, url: "", placeholder: true }],
-    placeholders: 2,
+  { id: "new-urban-order", cat: "sehen", type: "images",
+    title: "New Urban Order – Artistic Research",
+    sub: { de: "Soziale Mischung und Displaceability in Wilhelmsburg", en: "Social mix and displaceability in Wilhelmsburg" },
+    year: "2026", place: "Wilhelmsburg · Reiherstiegviertel",
+    format: { de: "Plakat & experimentelle Übersetzung urbaner Phänomene in dynamische Farben", en: "Poster & experimental translation of urban phenomena into dynamic colour" },
+    team: "Lukas Barnes, Fabian Schlag · TH Lübeck, Alesa Mustar (Dipl.-Ing. (arch.), M.A.)",
+    text: {
+      de: "Wer gilt im neuen Wilhelmsburg als ersetzbar? Das Plakat liest soziale Mischung und Verdrängbarkeit über Sichtbarkeit, Legitimität, Zugehörigkeit und Widerstand – an Wohnungsvergabe, Geschäften und Festivals im Reiherstiegviertel. Josef Albers’ Farbenlehre dient als Sprache dafür: Eine Farbe wirkt nie für sich, sondern immer im Verhältnis zu ihrer Umgebung. Die Animation übersetzt das in Farbfelder, die sich gegenseitig verschieben.",
+      en: "Who counts as replaceable in the new Wilhelmsburg? The poster reads social mix and displaceability through visibility, legitimacy, belonging and resistance – in housing allocation, shops and festivals in the Reiherstieg quarter. Josef Albers’ colour theory serves as its language: a colour never acts on its own, only in relation to its surroundings. The animation translates this into fields of colour that shift one another."
+    },
+    // Animation (Video statt GIF: kleiner und schärfer), liegt in assets/v/
+    video: "assets/v/new-urban-order.mp4",
     geo: { pins: ["reiherstieg"] } },
 
   // ── Stadt teilen ────────────────────────────────────────────────
