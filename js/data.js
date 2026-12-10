@@ -107,7 +107,7 @@ window.PROJECTS = [
     sub: { de: "Organisation von Dichte in informellen Siedlungen", en: "How density is organised in informal settlements" },
     year: "2025", place: "Ciudad de Dios, Lima · Rocinha, Rio de Janeiro",
     format: { de: "Space-Syntax-Analyse · Broschüre + 4 Plakate", en: "Space syntax analysis · brochure + 4 posters" },
-    team: "Leon Denecke, Fabian Schlag · Prof.in Lydia Rintz",
+    team: "Leon Denecke, Fabian Schlag · TH Lübeck, Prof.in Lydia Rintz",
     text: {
       de: "Geometrisches Raster gegen organisches Labyrinth: Zwei informelle Siedlungen im Vergleich, gelesen mit Integration, Konnektivität und Entropie (DepthmapX).",
       en: "Geometric grid versus organic labyrinth: two informal settlements compared through integration, connectivity and entropy (DepthmapX)."
@@ -169,7 +169,7 @@ window.PROJECTS = [
     sub: { de: "Interaktiver Atlas aus der Masterthesis", en: "Interactive atlas from the master thesis" },
     year: "2026", place: "Hamburg-Wilhelmsburg",
     format: { de: "Web-Anwendung", en: "Web application" },
-    team: "Fabian Schlag · Prof. Marcus Menzl, Laura Gockert M. Sc.",
+    team: "Fabian Schlag · Prof. Dr. Marcus Menzl, Laura Gockert M. Sc.",
     text: {
       de: "Alle geprüften Gründächer Wilhelmsburgs für 2022 und 2024, gebäudegenau – mit Potenzialen und Rechner. Entstanden aus der Masterthesis.",
       en: "Every verified green roof in Wilhelmsburg for 2022 and 2024, building by building – with potentials and a calculator. Built from the master thesis."
@@ -183,7 +183,7 @@ window.PROJECTS = [
     sub: { de: "Zwei informelle Siedlungen als 3D-Modell im Browser", en: "Two informal settlements as 3D models in the browser" },
     year: "2025", place: "Lima · Rio de Janeiro",
     format: { de: "3D-Web-Anwendung", en: "3D web application" },
-    team: "Leon Denecke, Fabian Schlag · Prof.in Lydia Rintz",
+    team: "Leon Denecke, Fabian Schlag · TH Lübeck, Prof.in Lydia Rintz",
     text: {
       de: "Die 3D-Anwendung gehört zur Space-Syntax-Analyse „Hierarchie und Kollektiv“ und verdeutlicht, wie räumliche Gegebenheiten die urbane Dichte prägen. Dafür eignet sich die 3D-Visualisierung zweier Orte mit unterschiedlichen Höhenprofilen.",
       en: "The 3D application belongs to the space syntax study “Hierarchy and Collective” and shows how spatial conditions shape urban density. A 3D view of two places with very different terrain makes this tangible."
