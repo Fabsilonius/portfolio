@@ -155,7 +155,7 @@ window.PROJECTS = [
     sub: { de: "Der Wilhelmsburger Gründach-Atlas als Werkzeug der Stadtplanung", en: "The Wilhelmsburg Green Roof Atlas as a planning tool" },
     year: "2026", place: "Hamburg-Wilhelmsburg",
     format: { de: "Masterarbeit · Stadtplanung, TH Lübeck", en: "Master thesis · Urban Planning, TH Lübeck" },
-    team: "Betreuung: Prof. Dr. Marcus Menzl, M.Sc. Laura Gockert",
+    team: "Betreuung: Prof. Dr. Marcus Menzl, Laura Gockert, M.Sc.",
     text: {
       de: "Ab 2027 gilt in Hamburg die Solargründach-Pflicht – einen gebäudegenauen Ausgangswert gibt es nicht. Die Arbeit zeigt, wie er sich mit GeoAI aus Luftbildern erheben lässt, und was das für die Planung bedeutet.",
       en: "From 2027 Hamburg requires solar green roofs – yet no building-level baseline exists. The thesis shows how GeoAI can derive one from aerial imagery, and what that means for planning."
@@ -169,7 +169,7 @@ window.PROJECTS = [
     sub: { de: "Interaktiver Atlas aus der Masterthesis", en: "Interactive atlas from the master thesis" },
     year: "2026", place: "Hamburg-Wilhelmsburg",
     format: { de: "Web-Anwendung", en: "Web application" },
-    team: "Fabian Schlag · Prof. Dr. Marcus Menzl, Laura Gockert M. Sc.",
+    team: "Fabian Schlag · Prof. Dr. Marcus Menzl, Laura Gockert, M.Sc.",
     text: {
       de: "Alle geprüften Gründächer Wilhelmsburgs für 2022 und 2024, gebäudegenau – mit Potenzialen und Rechner. Entstanden aus der Masterthesis.",
       en: "Every verified green roof in Wilhelmsburg for 2022 and 2024, building by building – with potentials and a calculator. Built from the master thesis."
