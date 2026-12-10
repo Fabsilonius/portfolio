@@ -18,7 +18,7 @@ window.SITE = {
     en: "Understanding cities – through data, design and the people who live in them."
   },
   contact: {
-    mail: "[mail@deine-domain.de]",
+    mail: "fabsilonius.schlagus@gmail.com",
     linkedin: "[linkedin.com/in/…]",
     city: "Hamburg"
   }
@@ -93,7 +93,7 @@ window.PROJECTS = [
     sub: { de: "Integriertes Städtebauliches Entwicklungsprojekt", en: "Integrated urban development project" },
     year: "2025", place: "Lübeck · Altstadt, Maria-Magdalenen-Quartier",
     format: { de: "Plakate & Karten", en: "Posters & maps" },
-    team: "Ulv-Søren Dellmuth, Leon Denecke, Fabian Schlag, Annemarie Skrzynski-Fox · TH Lübeck, Prof. Dipl.-Ing. Frank Schwartze",
+    team: "Ulv-Søren Dellmuth, Leon Denecke, Fabian Schlag, Annemarie Skrzynski-Fox · TH Lübeck, Prof. Dipl.-Ing. Frank Schwartze, Dr. Anika Slawski",
     text: {
       de: "85 % versiegelt, kein einziger Park: Das Maria-Magdalenen-Quartier in der Lübecker Altstadt hat kaum Platz zum Durchatmen. Ausgehend von den Träumen junger Menschen entsteht ein Konzept in drei Handlungsfeldern – Natur erleben, Wege verbinden, Lieblingsorte schaffen.",
       en: "85 % sealed, not a single park: the Maria Magdalenen quarter in Lübeck’s old town has little room to breathe. Starting from young people’s dreams, the concept unfolds in three fields of action – experiencing nature, connecting paths, creating favourite places."
@@ -107,7 +107,7 @@ window.PROJECTS = [
     sub: { de: "Organisation von Dichte in informellen Siedlungen", en: "How density is organised in informal settlements" },
     year: "2025", place: "Ciudad de Dios, Lima · Rocinha, Rio de Janeiro",
     format: { de: "Space-Syntax-Analyse · Broschüre + 4 Plakate", en: "Space syntax analysis · brochure + 4 posters" },
-    team: "Leon Denecke, Fabian Schlag · [Hochschule, Betreuung]",
+    team: "Leon Denecke, Fabian Schlag · Prof.in Lydia Rintz",
     text: {
       de: "Geometrisches Raster gegen organisches Labyrinth: Zwei informelle Siedlungen im Vergleich, gelesen mit Integration, Konnektivität und Entropie (DepthmapX).",
       en: "Geometric grid versus organic labyrinth: two informal settlements compared through integration, connectivity and entropy (DepthmapX)."
@@ -124,7 +124,7 @@ window.PROJECTS = [
     sub: { de: "Kartierung der Geschäfte in der Harburger Innenstadt", en: "Mapping the shops of Harburg’s town centre" },
     year: "2022", place: "Hamburg-Harburg · Innenstadt",
     format: { de: "Kartierung · Teil der Bachelorarbeit", en: "Mapping · part of the bachelor thesis" },
-    team: "Fabian Schlag · HCU Hamburg",
+    team: "Fabian Schlag · HCU Hamburg, Betreuung: Prof. Dr. Hanna Göbel, Prof. Dr. Johanna Hoerning",
     text: {
       de: "103 Geschäfte, zwei Fragen: Wird der Laden selbstständig oder als Kette geführt, und haben die Inhaber*innen einen Migrationshintergrund? 61 % der Geschäfte sind selbstständig geführt, davon 70 % von Menschen mit Migrationshintergrund. Die Karten zeigen die Innenstadt als selbstgebauten Ankunftsraum.",
       en: "103 shops, two questions: is the shop run independently or as part of a chain, and do the owners have a migration background? 61 % of the shops are independent, 70 % of those run by people with a migration background. The maps show the town centre as a self-built arrival space."
@@ -169,7 +169,7 @@ window.PROJECTS = [
     sub: { de: "Interaktiver Atlas aus der Masterthesis", en: "Interactive atlas from the master thesis" },
     year: "2026", place: "Hamburg-Wilhelmsburg",
     format: { de: "Web-Anwendung", en: "Web application" },
-    team: "Fabian Schlag",
+    team: "Fabian Schlag · Prof. Marcus Menzl, Laura Gockert M. Sc.",
     text: {
       de: "Alle geprüften Gründächer Wilhelmsburgs für 2022 und 2024, gebäudegenau – mit Potenzialen und Rechner. Entstanden aus der Masterthesis.",
       en: "Every verified green roof in Wilhelmsburg for 2022 and 2024, building by building – with potentials and a calculator. Built from the master thesis."
@@ -183,7 +183,7 @@ window.PROJECTS = [
     sub: { de: "Zwei informelle Siedlungen als 3D-Modell im Browser", en: "Two informal settlements as 3D models in the browser" },
     year: "2025", place: "Lima · Rio de Janeiro",
     format: { de: "3D-Web-Anwendung", en: "3D web application" },
-    team: "Leon Denecke, Fabian Schlag",
+    team: "Leon Denecke, Fabian Schlag · Prof.in Lydia Rintz",
     text: {
       de: "Die 3D-Anwendung gehört zur Space-Syntax-Analyse „Hierarchie und Kollektiv“ und verdeutlicht, wie räumliche Gegebenheiten die urbane Dichte prägen. Dafür eignet sich die 3D-Visualisierung zweier Orte mit unterschiedlichen Höhenprofilen.",
       en: "The 3D application belongs to the space syntax study “Hierarchy and Collective” and shows how spatial conditions shape urban density. A 3D view of two places with very different terrain makes this tangible."
@@ -201,7 +201,7 @@ window.PROJECTS = [
     sub: { de: "Graffiti als Subkultur – Fotostrecke, Modell, Plakat", en: "Graffiti as subculture – photo series, model, poster" },
     year: "2025/26", place: "Hamburg",
     format: { de: "Seminar Subkulturen · Plakat A1 + Broschüre + Animation", en: "Subcultures seminar · A1 poster + brochure + animation" },
-    team: "Fabian Schlag · TH Lübeck",
+    team: "Fabian Schlag · TH Lübeck, Dipl.-Ing. (FH) Janine Tüchsen",
     text: {
       de: "Graffiti ist eine der direktesten Formen, an der Gestaltung der Stadt teilzuhaben – und doch schenken wir dem, was direkt vor uns an den Wänden steht, kaum Aufmerksamkeit. Dabei erzählt Graffiti viel über eine Nachbarschaft: Es ist ein Gradmesser für Aktivismus und Auflehnung. Die Arbeit folgt dem Antistyle, einer bewusst groben Gegenbewegung zur perfektionierten Szene, durch Wilhelmsburg. Eine Kartierung wäre reizvoll und zugleich schwierig, denn Graffiti ist temporär und vergänglich. Die Animation setzt die Funde auf ein LoD2-Modell des Viertels und lässt sie im Plakat zusammenfließen.",
       en: "Graffiti is one of the most direct ways of taking part in shaping the city – and yet we pay little attention to what is right in front of us on the walls. Graffiti says a lot about a neighbourhood: it is a gauge of activism and defiance. The project follows antistyle, a deliberately crude counter-movement to the polished scene, through Wilhelmsburg. Mapping it would be appealing and difficult at once, because graffiti is temporary and fleeting. The animation places the finds on an LoD2 model of the area and lets them flow together into the poster."
@@ -279,7 +279,7 @@ window.PROJECTS = [
     sub: { de: "OurCluj Workbook", en: "OurCluj Workbook" },
     year: "2024", place: "Cluj-Napoca",
     format: { de: "Publikation (Issuu)", en: "Publication (Issuu)" },
-    team: "OurCluj · SDG Colab",
+    team: "OurCluj, OurCluj Initiatives · SDG Colab",
     role: { de: "Portfolio Guide – Projektkoordination und Umsetzung", en: "Portfolio guide – project coordination and delivery" },
     text: {
       de: "OurCluj ist ein auf zehn Jahre angelegtes Reallabor in Cluj-Napoca, das das Wohlbefinden junger Menschen ins Zentrum der Stadtentwicklung stellt – mit Vertrauen und Fürsorge vor reinem Wachstum. Das Workbook entstand zur Halbzeit, im fünften Jahr: Es zieht Bilanz und lädt Verwaltung, Aktivist*innen, Kunstschaffende, Bildung, Unternehmen und Stiftungen ein, die Zukunft von OurCluj gemeinsam zu gestalten, mit geteilter Macht. Zugleich gibt es Erfahrungen an andere Städte der OurCity-Initiative weiter.",

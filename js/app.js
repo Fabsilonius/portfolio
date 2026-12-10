@@ -282,7 +282,7 @@
       richText(L(p.text)),
       p.type === "about" ? h("p", { class: "mono based" }, "Based in Hamburg",
         h("span", {}, "·"), h("a", { href: "#", onclick: e => e.preventDefault() }, "LinkedIn ↗"),
-        h("span", {}, "·"), h("a", { href: `mailto:${SITE.contact.mail}` }, "E-Mail"))
+        h("span", {}, "·"), h("a", { href: `mailto:${SITE.contact.mail}` }, SITE.contact.mail))
       : h("div", { class: "meta" },
         metaRow(t("year"), p.year), metaRow(t("place"), p.place), metaRow(t("format"), L(p.format)), metaRow(t("team"), p.team), metaRow(t("role"), L(p.role))),
       cta.length ? h("div", { class: "cta" }, cta) : null,
