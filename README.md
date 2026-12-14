@@ -32,4 +32,4 @@ Daten des Modells: ALKIS vereinfacht (Gebäude, Gewässer), Verwaltungsgrenzen u
 © Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (LGV),
 [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0).
 
-Status: Platzhalter-Fassung, `noindex` gesetzt.
+Live unter https://fabianschlag.de (Datei `CNAME`, DNS bei one.com), für Suchmaschinen freigegeben.
