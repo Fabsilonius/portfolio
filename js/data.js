@@ -19,7 +19,7 @@ window.SITE = {
   },
   contact: {
     mail: "fabsilonius.schlagus@gmail.com",
-    linkedin: "[linkedin.com/in/…]",
+    linkedin: "https://www.linkedin.com/in/fabian-schlag-563478452",
     city: "Hamburg"
   }
 };

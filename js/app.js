@@ -281,7 +281,7 @@
       p.sub ? h("p", { class: "sub" }, L(p.sub)) : null,
       richText(L(p.text)),
       p.type === "about" ? h("p", { class: "mono based" }, "Based in Hamburg",
-        h("span", {}, "·"), h("a", { href: "#", onclick: e => e.preventDefault() }, "LinkedIn ↗"),
+        h("span", {}, "·"), h("a", { href: SITE.contact.linkedin, target: "_blank", rel: "noopener" }, "LinkedIn ↗"),
         h("span", {}, "·"), h("a", { href: `mailto:${SITE.contact.mail}` }, SITE.contact.mail))
       : h("div", { class: "meta" },
         metaRow(t("year"), p.year), metaRow(t("place"), p.place), metaRow(t("format"), L(p.format)), metaRow(t("team"), p.team), metaRow(t("role"), L(p.role))),
@@ -481,7 +481,7 @@
       h("p", {}, UI.de.contactText), h("p", { class: "en" }, UI.en.contactText),
       h("a", { class: "big", href: `mailto:${SITE.contact.mail}` }, SITE.contact.mail),
       h("div", { class: "mono links" },
-        h("a", { href: "#", onclick: e => e.preventDefault() }, "LinkedIn ↗ ", SITE.contact.linkedin),
+        h("a", { href: SITE.contact.linkedin, target: "_blank", rel: "noopener" }, "LinkedIn ↗"),
         h("span", {}, SITE.contact.city)),
       h("div", { class: "mono legal" },
         h("a", { href: "#", onclick: e => e.preventDefault() }, `${UI.de.imprint} / ${UI.en.imprint}`),
